@@ -1,0 +1,2942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RVC Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%238b5cf6'/%3E%3Cpath d='M4 12h2l2-5 3 10 3-13 3 9 2-3h3' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+/* ===== base design system (was css/styles.css) ===== */
+/* ============================================================
+   RVC Studio — dark professional audio-production design system
+   Purple/blue accents · rounded panels · smooth animations
+   ============================================================ */
+
+:root {
+  --bg: #0a0c13;
+  --bg-grad: radial-gradient(1200px 600px at 80% -10%, rgba(139, 92, 246, .10), transparent 60%),
+             radial-gradient(900px 500px at -10% 110%, rgba(59, 130, 246, .08), transparent 60%);
+  --panel: #12161f;
+  --panel-2: #171c29;
+  --panel-3: #1e2434;
+  --panel-glass: rgba(23, 28, 41, .72);
+  --border: rgba(148, 163, 199, .12);
+  --border-strong: rgba(148, 163, 199, .26);
+  --text: #e8ecf6;
+  --text-dim: #99a3b8;
+  --text-faint: #6d7688;
+  --accent: #8b5cf6;
+  --accent-2: #3b82f6;
+  --accent-soft: rgba(139, 92, 246, .16);
+  --accent-grad: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, .14);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, .14);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, .14);
+  --info: #38bdf8;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 7px;
+  --shadow: 0 12px 34px rgba(0, 0, 0, .4);
+  --shadow-soft: 0 4px 14px rgba(0, 0, 0, .25);
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+::selection { background: rgba(139, 92, 246, .4); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #232a3d; border-radius: 8px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: #2d3650; }
+
+/* ---------------- layout shell ---------------- */
+
+.shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 236px;
+  flex: 0 0 236px;
+  background: linear-gradient(180deg, rgba(18, 22, 31, .97), rgba(14, 17, 25, .97));
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 40;
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  display: flex; align-items: center; gap: 12px;
+  padding: 22px 20px 18px;
+}
+.brand-logo {
+  width: 38px; height: 38px; border-radius: 11px;
+  background: var(--accent-grad);
+  display: grid; place-items: center;
+  box-shadow: 0 6px 18px rgba(139, 92, 246, .45);
+  flex: 0 0 auto;
+}
+.brand-logo svg { width: 20px; height: 20px; }
+.brand-name { font-weight: 800; font-size: 16.5px; letter-spacing: .2px; line-height: 1.1; }
+.brand-sub { font-size: 10.5px; color: var(--text-faint); letter-spacing: 1.6px; text-transform: uppercase; }
+
+.nav { padding: 6px 12px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.nav-label {
+  font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase;
+  color: var(--text-faint); padding: 14px 10px 6px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  color: var(--text-dim); font-weight: 600; font-size: 14px;
+  transition: background .18s, color .18s, transform .12s;
+  cursor: pointer; border: 1px solid transparent; width: 100%;
+  background: none; font-family: inherit; text-align: left;
+}
+.nav-item svg { width: 19px; height: 19px; flex: 0 0 auto; opacity: .85; }
+.nav-item:hover { background: var(--panel-3); color: var(--text); text-decoration: none; }
+.nav-item.active {
+  background: var(--accent-soft);
+  color: #d6c7ff;
+  border-color: rgba(139, 92, 246, .3);
+}
+.nav-item.active svg { opacity: 1; }
+
+.nav-count {
+  margin-left: auto; font-size: 11px; font-family: var(--mono);
+  background: var(--panel-3); color: var(--text-dim);
+  padding: 1px 8px; border-radius: 20px; border: 1px solid var(--border);
+}
+.nav-item.active .nav-count { background: rgba(139, 92, 246, .25); color: #d6c7ff; }
+
+.sidebar-footer { padding: 14px 16px; border-top: 1px solid var(--border); }
+.gpu-pill {
+  display: flex; align-items: center; gap: 9px;
+  background: var(--panel-2); border: 1px solid var(--border);
+  padding: 9px 12px; border-radius: var(--radius-sm); font-size: 12px;
+}
+.gpu-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-faint); flex: 0 0 auto; }
+.gpu-pill.online .dot { background: var(--success); box-shadow: 0 0 0 0 rgba(16,185,129,.5); animation: pulse 2s infinite; }
+.gpu-pill.offline .dot { background: var(--danger); }
+.gpu-pill .meta { color: var(--text-dim); line-height: 1.3; min-width: 0; }
+.gpu-pill .meta b { color: var(--text); display: block; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gpu-pill .meta span { color: var(--text-faint); font-size: 11px; }
+
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 28px;
+  background: var(--panel-glass);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar h1 { margin: 0; font-size: 19px; font-weight: 750; letter-spacing: .2px; }
+.topbar .subtitle { color: var(--text-faint); font-size: 12.5px; margin-top: 1px; }
+.topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+
+.menu-btn { display: none; }
+
+.content { padding: 26px 28px 60px; max-width: 1460px; width: 100%; margin: 0 auto; }
+
+/* ---------------- cards & grids ---------------- */
+
+.card {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+  animation: fadeUp .45s ease both;
+}
+.card-title { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 14px; font-weight: 700; }
+.card-title svg { width: 17px; height: 17px; color: var(--accent); }
+.card-title .spacer { margin-left: auto; }
+.card-sub { color: var(--text-dim); font-size: 12.5px; margin: -10px 0 14px; }
+
+.grid { display: grid; gap: 18px; }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-side { grid-template-columns: 1.7fr 1fr; }
+
+/* ---------------- stat cards ---------------- */
+
+.stat-card { position: relative; overflow: hidden; }
+.stat-card::after {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 2.5px;
+  background: var(--accent-grad); opacity: .75;
+}
+.stat-card .stat-head { display: flex; align-items: center; gap: 10px; color: var(--text-dim); font-size: 12.5px; font-weight: 650; letter-spacing: .3px; }
+.stat-card .stat-head svg { width: 17px; height: 17px; color: var(--accent); }
+.stat-card .stat-value { font-size: 30px; font-weight: 800; margin: 10px 0 2px; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+.stat-card .stat-foot { font-size: 12px; color: var(--text-faint); }
+.stat-card .stat-foot b { color: var(--text-dim); }
+
+/* ---------------- buttons ---------------- */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: inherit; font-size: 13.5px; font-weight: 700;
+  padding: 9px 16px; border-radius: var(--radius-sm);
+  border: 1px solid transparent; cursor: pointer;
+  transition: transform .12s, box-shadow .2s, background .2s, opacity .2s, border-color .2s;
+  text-decoration: none !important; white-space: nowrap;
+}
+.btn svg { width: 15px; height: 15px; }
+.btn:active { transform: translateY(1px) scale(.99); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+.btn-primary { background: var(--accent-grad); color: #fff; box-shadow: 0 6px 20px rgba(99, 102, 241, .35); }
+.btn-primary:hover:not(:disabled) { box-shadow: 0 8px 26px rgba(99, 102, 241, .5); transform: translateY(-1px); }
+
+.btn-ghost { background: var(--panel-3); color: var(--text); border-color: var(--border-strong); }
+.btn-ghost:hover:not(:disabled) { background: #262d43; border-color: var(--accent); }
+
+.btn-danger { background: var(--danger-soft); color: #ff8f8f; border-color: rgba(239, 68, 68, .35); }
+.btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, .25); }
+
+.btn-success { background: var(--success-soft); color: #4ade9d; border-color: rgba(16, 185, 129, .35); }
+.btn-success:hover:not(:disabled) { background: rgba(16, 185, 129, .25); }
+
+.btn-sm { padding: 6px 11px; font-size: 12px; border-radius: var(--radius-xs); }
+.btn-icon { padding: 8px; width: 34px; height: 34px; }
+.btn-lg { padding: 12px 22px; font-size: 15px; border-radius: 12px; }
+
+/* ---------------- chips & status ---------------- */
+
+.chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: .3px;
+  padding: 3px 10px 3px 8px; border-radius: 20px; white-space: nowrap;
+  border: 1px solid transparent; text-transform: capitalize;
+}
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.chip-ready { background: var(--success-soft); color: #34d8a2; border-color: rgba(16,185,129,.3); }
+.chip-training, .chip-running, .chip-queued { background: var(--accent-soft); color: #b9a3ff; border-color: rgba(139,92,246,.35); }
+.chip-training::before, .chip-running::before, .chip-queued::before { animation: pulse 1.6s infinite; }
+.chip-failed { background: var(--danger-soft); color: #ff8f8f; border-color: rgba(239,68,68,.3); }
+.chip-draft { background: var(--panel-3); color: var(--text-dim); border-color: var(--border); }
+.chip-succeeded { background: var(--success-soft); color: #34d8a2; border-color: rgba(16,185,129,.3); }
+.chip-canceled { background: var(--panel-3); color: var(--text-faint); border-color: var(--border); }
+.chip-train { background: rgba(56, 189, 248, .12); color: #7dd5f9; border-color: rgba(56,189,248,.3); }
+.chip-convert { background: rgba(244, 114, 182, .12); color: #f9a8d4; border-color: rgba(244,114,182,.3); }
+.chip-finished { background: var(--panel-3); color: var(--text-dim); border-color: var(--border); }
+
+/* ---------------- progress ---------------- */
+
+.progress { height: 8px; background: var(--panel-3); border-radius: 20px; overflow: hidden; position: relative; }
+.progress-bar {
+  height: 100%; border-radius: 20px;
+  background: var(--accent-grad);
+  transition: width .6s cubic-bezier(.3,.7,.3,1);
+  position: relative; overflow: hidden;
+}
+.progress-bar.active::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+  animation: shimmer 1.6s infinite;
+}
+.progress-row { display: flex; align-items: center; gap: 12px; }
+.progress-row .progress { flex: 1; }
+.progress-num { font-family: var(--mono); font-size: 12px; color: var(--text-dim); min-width: 42px; text-align: right; }
+.stage-label { font-size: 12px; color: var(--text-dim); margin-top: 7px; display: flex; gap: 8px; align-items: baseline; }
+.stage-label b { color: var(--text); text-transform: capitalize; }
+
+/* ---------------- dropzone ---------------- */
+
+.dropzone {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius);
+  padding: 34px 22px;
+  text-align: center; cursor: pointer;
+  background: rgba(18, 22, 31, .5);
+  transition: border-color .25s, background .25s, transform .2s;
+  position: relative; overflow: hidden;
+}
+.dropzone:hover { border-color: var(--accent); background: var(--accent-soft); }
+.dropzone.dragover {
+  border-color: var(--accent-2); background: rgba(59, 130, 246, .12);
+  transform: scale(1.008);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, .12), inset 0 0 60px rgba(59,130,246,.06);
+}
+.dropzone svg { width: 34px; height: 34px; color: var(--accent); margin-bottom: 10px; transition: transform .25s; }
+.dropzone.dragover svg { transform: translateY(-4px) scale(1.12); }
+.dropzone .dz-title { font-weight: 700; font-size: 14.5px; }
+.dropzone .dz-title span { color: var(--accent-2); }
+.dropzone .dz-hint { color: var(--text-faint); font-size: 12px; margin-top: 5px; }
+.dropzone input[type="file"] { display: none; }
+.dropzone.uploading::after {
+  content: ""; position: absolute; inset: 0; background: var(--panel-glass);
+}
+
+/* ---------------- waveform & player ---------------- */
+
+.player {
+  background: var(--panel-2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.player-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.player-title { font-weight: 700; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.player-badge { font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-faint); }
+.player-controls { display: flex; align-items: center; gap: 14px; }
+.play-btn {
+  width: 42px; height: 42px; border-radius: 50%; flex: 0 0 auto;
+  background: var(--accent-grad); border: none; cursor: pointer;
+  display: grid; place-items: center;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, .4);
+  transition: transform .15s, box-shadow .2s;
+}
+.play-btn:hover { transform: scale(1.06); box-shadow: 0 8px 22px rgba(99,102,241,.55); }
+.play-btn svg { width: 17px; height: 17px; color: #fff; }
+.play-btn:disabled { opacity: .4; transform: none; cursor: default; }
+
+.time-label { font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); white-space: nowrap; }
+
+.waveform-wrap { position: relative; height: 74px; border-radius: var(--radius-sm); overflow: hidden; background: #0d1019; border: 1px solid var(--border); cursor: pointer; }
+.waveform-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.waveform-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-faint); font-size: 12px; }
+
+.volume { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.volume svg { width: 15px; height: 15px; color: var(--text-faint); }
+.volume input[type="range"] { width: 90px; }
+
+/* ---------------- forms ---------------- */
+
+.field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+.field > label { font-size: 12.5px; font-weight: 700; color: var(--text-dim); letter-spacing: .3px; }
+.field .hint { font-size: 11.5px; color: var(--text-faint); }
+
+.input, .select, textarea.input {
+  font-family: inherit; font-size: 14px; color: var(--text);
+  background: var(--panel-3); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm); padding: 10px 13px;
+  transition: border-color .2s, box-shadow .2s;
+  width: 100%;
+}
+.input:focus, .select:focus, textarea.input:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, .18);
+}
+.select { appearance: none; background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2399a3b8' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; padding-right: 36px; cursor: pointer; }
+input[type="range"].range { -webkit-appearance: none; appearance: none; height: 5px; background: var(--panel-3); border-radius: 20px; width: 100%; cursor: pointer; }
+input[type="range"].range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 17px; height: 17px; border-radius: 50%;
+  background: var(--accent-grad); border: 2.5px solid #fff;
+  box-shadow: 0 2px 10px rgba(99,102,241,.55); cursor: grab;
+}
+input[type="range"].range::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; background: #8b5cf6; border: 2.5px solid #fff; cursor: grab; }
+
+.range-row { display: flex; align-items: center; gap: 12px; }
+.range-row .range { flex: 1; }
+.range-val { font-family: var(--mono); font-size: 12.5px; color: var(--accent-2); min-width: 52px; text-align: right; font-weight: 700; }
+
+.switch-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; background: var(--panel-3); border-radius: var(--radius-sm); border: 1px solid var(--border); cursor: pointer; }
+.switch-row input { display: none; }
+.switch { width: 40px; height: 22px; border-radius: 20px; background: #2a3048; position: relative; flex: 0 0 auto; margin-top: 1px; transition: background .25s; }
+.switch::after { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #fff; top: 3px; left: 3px; transition: left .25s cubic-bezier(.5,1.6,.4,1); }
+.switch-row input:checked + .switch { background: var(--accent-grad); }
+.switch-row input:checked + .switch::after { left: 21px; }
+.switch-row .sw-text b { display: block; font-size: 13.5px; }
+.switch-row .sw-text span { font-size: 12px; color: var(--text-faint); line-height: 1.4; display: block; margin-top: 2px; }
+
+.checkbox-row { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--text-dim); cursor: pointer; }
+.checkbox-row input { accent-color: var(--accent); width: 16px; height: 16px; margin-top: 2px; flex: 0 0 auto; cursor: pointer; }
+
+/* ---------------- tables ---------------- */
+
+.table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+table.table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+.table thead th {
+  text-align: left; font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase;
+  color: var(--text-faint); font-weight: 700;
+  padding: 11px 14px; background: var(--panel-3);
+  border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.table tbody td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.table tbody tr:last-child td { border-bottom: none; }
+.table tbody tr { transition: background .15s; }
+.table tbody tr:hover { background: rgba(139, 92, 246, .05); }
+.table .num { font-family: var(--mono); font-size: 12.5px; }
+.table .name-cell { font-weight: 650; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.table .dim { color: var(--text-faint); font-size: 12px; }
+.table .row-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* ---------------- modal ---------------- */
+
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(5, 7, 12, .7); backdrop-filter: blur(4px);
+  display: grid; place-items: center; padding: 20px;
+  animation: fadeIn .2s ease;
+}
+.modal {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  width: min(620px, 100%); max-height: 90vh; overflow-y: auto;
+  box-shadow: var(--shadow); animation: popIn .28s cubic-bezier(.3,1.4,.4,1);
+}
+.modal-head { display: flex; align-items: center; gap: 12px; padding: 18px 22px 0; }
+.modal-head h2 { margin: 0; font-size: 17px; font-weight: 750; }
+.modal-head .btn-icon { margin-left: auto; }
+.modal-body { padding: 18px 22px; }
+.modal-foot { display: flex; gap: 10px; justify-content: flex-end; padding: 0 22px 20px; }
+
+/* ---------------- toast ---------------- */
+
+.toast-stack { position: fixed; top: 18px; right: 18px; z-index: 200; display: flex; flex-direction: column; gap: 10px; max-width: 360px; }
+.toast {
+  display: flex; gap: 11px; align-items: flex-start;
+  background: var(--panel-2); border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm); padding: 12px 15px;
+  box-shadow: var(--shadow); animation: slideIn .3s cubic-bezier(.2,1.2,.3,1);
+  font-size: 13px; line-height: 1.45;
+}
+.toast.success { border-left-color: var(--success); }
+.toast.error { border-left-color: var(--danger); }
+.toast.warning { border-left-color: var(--warning); }
+.toast.leaving { animation: slideOut .25s ease forwards; }
+.toast b { display: block; margin-bottom: 2px; }
+.toast .msg { color: var(--text-dim); }
+
+/* ---------------- misc ---------------- */
+
+.empty {
+  text-align: center; padding: 44px 20px; color: var(--text-faint);
+}
+.empty svg { width: 40px; height: 40px; opacity: .35; margin-bottom: 12px; }
+.empty .e-title { font-weight: 700; color: var(--text-dim); font-size: 14.5px; margin-bottom: 4px; }
+.empty .e-hint { font-size: 12.5px; margin-bottom: 16px; }
+
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font-size: 13px; }
+.kv dt { color: var(--text-faint); }
+.kv dd { margin: 0; text-align: right; font-weight: 600; font-family: var(--mono); font-size: 12.5px; }
+
+.storage-bar { height: 10px; border-radius: 20px; background: var(--panel-3); overflow: hidden; display: flex; margin: 10px 0 6px; }
+.storage-bar .seg { height: 100%; transition: width .6s; }
+.seg-dataset { background: #8b5cf6; }
+.seg-model { background: #3b82f6; }
+.seg-output { background: #10b981; }
+.seg-input { background: #f59e0b; }
+.storage-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--text-faint); }
+.storage-legend .leg { display: flex; gap: 6px; align-items: center; }
+.storage-legend .leg i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+
+.spinner {
+  width: 17px; height: 17px; border-radius: 50%;
+  border: 2.5px solid var(--panel-3); border-top-color: var(--accent);
+  animation: spin .8s linear infinite; display: inline-block; vertical-align: -3px;
+}
+
+.skeleton { border-radius: var(--radius-sm); background: linear-gradient(100deg, var(--panel-2) 40%, var(--panel-3) 50%, var(--panel-2) 60%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+.skeleton-row { height: 52px; margin-bottom: 10px; }
+
+.log-panel {
+  background: #0c0f16; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 12px 14px; font-family: var(--mono); font-size: 11.5px; color: #9fb0cc;
+  max-height: 140px; overflow-y: auto; white-space: pre-wrap; word-break: break-word;
+}
+
+.divider { height: 1px; background: var(--border); margin: 18px 0; border: none; }
+
+.list-row {
+  display: flex; align-items: center; gap: 12px; padding: 11px 6px;
+  border-bottom: 1px solid var(--border); font-size: 13px;
+}
+.list-row:last-child { border-bottom: none; }
+.list-row .lr-icon { width: 34px; height: 34px; border-radius: 9px; background: var(--panel-3); display: grid; place-items: center; flex: 0 0 auto; }
+.list-row .lr-icon svg { width: 16px; height: 16px; color: var(--accent); }
+.list-row .lr-main { min-width: 0; flex: 1; }
+.list-row .lr-main b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+.list-row .lr-main span { color: var(--text-faint); font-size: 11.5px; }
+.list-row .lr-side { color: var(--text-faint); font-size: 11.5px; text-align: right; white-space: nowrap; }
+
+.mini-player-row { display: flex; align-items: center; gap: 10px; }
+.mini-play {
+  width: 30px; height: 30px; border-radius: 50%; flex: 0 0 auto;
+  background: var(--panel-3); border: 1px solid var(--border-strong); color: var(--text);
+  cursor: pointer; display: grid; place-items: center; transition: background .15s, border-color .15s;
+}
+.mini-play:hover { background: var(--accent-soft); border-color: var(--accent); }
+.mini-play svg { width: 12px; height: 12px; }
+
+.detail-box { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; margin-top: 12px; }
+
+.banner {
+  display: flex; gap: 12px; align-items: flex-start;
+  border-radius: var(--radius-sm); padding: 13px 16px; font-size: 13px;
+  border: 1px solid transparent; margin-bottom: 16px; line-height: 1.5;
+}
+.banner svg { width: 17px; height: 17px; flex: 0 0 auto; margin-top: 1px; }
+.banner.info { background: rgba(56, 189, 248, .09); border-color: rgba(56,189,248,.25); color: #a5dcf5; }
+.banner.warning { background: var(--warning-soft); border-color: rgba(245,158,11,.3); color: #fbd6a0; }
+.banner.error { background: var(--danger-soft); border-color: rgba(239,68,68,.3); color: #ffb0b0; }
+
+/* ---------------- animations ---------------- */
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { opacity: 0; transform: scale(.94) translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+@keyframes slideOut { to { opacity: 0; transform: translateX(30px); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, .45); } 70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------------- responsive ---------------- */
+
+@media (max-width: 1180px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-side { grid-template-columns: 1fr; }
+}
+@media (max-width: 920px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0;
+    transform: translateX(-100%); transition: transform .28s cubic-bezier(.2,.9,.3,1);
+    box-shadow: var(--shadow);
+  }
+  .sidebar.open { transform: none; }
+  .menu-btn { display: inline-flex; }
+  .content { padding: 18px 16px 50px; }
+  .topbar { padding: 13px 16px; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .topbar .subtitle { display: none; }
+}
+@media (max-width: 560px) {
+  .grid-4 { grid-template-columns: 1fr; }
+  .stat-card .stat-value { font-size: 25px; }
+  .player-controls { flex-wrap: wrap; }
+  .volume { margin-left: 0; }
+}
+/* ===== login view (was login.html <style>, scoped) ===== */
+#login-view[hidden] { display: none; }
+    #login-view { display: grid; place-items: center; min-height: 100vh; }
+    .login-card {
+      width: min(400px, 92vw); text-align: center;
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--border-strong); border-radius: var(--radius);
+      padding: 34px 30px; box-shadow: var(--shadow);
+      animation: popIn .3s ease;
+    }
+    .login-card .brand-logo { margin: 0 auto 14px; }
+    .login-card h1 { font-size: 19px; margin: 0 0 6px; }
+    .login-card p { color: var(--text-faint); font-size: 13px; margin: 0 0 22px; }
+    .error-text { color: #ff8f8f; font-size: 12.5px; min-height: 18px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<div id="shell" data-page="dashboard" data-title="Dashboard"
+     data-subtitle="Overview of your voice-AI workspace"></div>
+
+<div id="login-view" hidden">
+<div class="login-card">
+    <div class="brand-logo" style="width:46px;height:46px;border-radius:13px">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+        <path d="M4 10h2l2-5 3 10 3-9 2 4h5" stroke="#fff" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>RVC Studio</h1>
+    <p>This workspace is protected. Enter your access key to continue.</p>
+    <div class="field" style="text-align:left">
+      <input class="input" id="key-input" type="password" placeholder="Access key" autofocus>
+      <div class="error-text" id="key-error"></div>
+    </div>
+    <button class="btn btn-primary btn-lg" id="login-btn" style="width:100%">Unlock workspace</button>
+  </div>
+</div>
+
+<script>
+/* ===== API client (was js/api.js) ===== */
+/* RVC Studio — API client (vanilla JS, no dependencies). */
+
+(function () {
+  const KEY_STORAGE = "rvs_site_key";
+
+  function siteKey() {
+    return localStorage.getItem(KEY_STORAGE) || "";
+  }
+
+  async function api(path, options = {}) {
+    const headers = Object.assign({}, options.headers || {});
+    if (options.json !== undefined) {
+      headers["Content-Type"] = "application/json";
+      options.body = JSON.stringify(options.json);
+      delete options.json;
+    }
+    const key = siteKey();
+    if (key) headers["X-Site-Key"] = key;
+
+    let response;
+    try {
+      response = await fetch(path, Object.assign({}, options, { headers }));
+    } catch (error) {
+      return { ok: false, status: 0, data: { error: "network error: " + error.message } };
+    }
+
+    if (response.status === 401 && response.headers.get("content-type")?.includes("json")) {
+      const data = await response.json().catch(() => ({}));
+      if (data.auth_required && !path.startsWith("/api/auth")
+        && location.pathname !== "/login") {
+        window.location.href = "/login";
+        return { ok: false, status: 401, data };
+      }
+      return { ok: false, status: 401, data };
+    }
+
+    const contentType = response.headers.get("content-type") || "";
+    if (contentType.includes("application/json")) {
+      const data = await response.json().catch(() => ({}));
+      return { ok: response.ok, status: response.status, data };
+    }
+    return { ok: response.ok, status: response.status, data: null };
+  }
+
+  /* Upload one file with real progress events. */
+  function uploadFile(file, fields = {}, onProgress = null) {
+    return new Promise((resolve, reject) => {
+      const form = new FormData();
+      form.append("file", file, file.name);
+      Object.entries(fields).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) form.append(key, String(value));
+      });
+
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", "/api/uploads");
+      const key = siteKey();
+      if (key) xhr.setRequestHeader("X-Site-Key", key);
+
+      xhr.upload.onprogress = (event) => {
+        if (onProgress && event.lengthComputable) {
+          onProgress(Math.round((event.loaded / event.total) * 100));
+        }
+      };
+      xhr.onload = () => {
+        let data = {};
+        try { data = JSON.parse(xhr.responseText); } catch (_) { /* non-JSON */ }
+        if (xhr.status >= 200 && xhr.status < 300) resolve(data);
+        else reject(new Error(data.error || "upload failed (" + xhr.status + ")"));
+      };
+      xhr.onerror = () => reject(new Error("network error during upload"));
+      xhr.send(form);
+    });
+  }
+
+  /* Decode a local File into duration seconds (Web Audio). */
+  async function fileDuration(file) {
+    try {
+      const context = new (window.AudioContext || window.webkitAudioContext)();
+      const buffer = await context.decodeAudioData(await file.arrayBuffer());
+      const duration = buffer.duration;
+      context.close();
+      return Math.round(duration * 100) / 100;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  window.RVC = Object.assign(window.RVC || {}, { api, uploadFile, fileDuration, siteKey });
+})();
+</script>
+<script>
+/* ===== app shell (was js/app.js, hash nav) ===== */
+/* RVC Studio — shared app shell: sidebar, toasts, helpers, polling. */
+
+(function () {
+  const { api } = window.RVC;
+
+  /* ---------- helpers ---------- */
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[ch]));
+  }
+
+  function fmtBytes(bytes) {
+    if (bytes === null || bytes === undefined) return "—";
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+    if (bytes < 1024 * 1024 * 1024) return (bytes / 1024 / 1024).toFixed(1) + " MB";
+    return (bytes / 1024 / 1024 / 1024).toFixed(2) + " GB";
+  }
+
+  function fmtDuration(seconds) {
+    if (seconds === null || seconds === undefined) return "—";
+    seconds = Math.round(seconds);
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    if (m >= 60) return Math.floor(m / 60) + "h " + (m % 60) + "m";
+    if (m > 0) return m + "m " + String(s).padStart(2, "0") + "s";
+    return s + "s";
+  }
+
+  function fmtClock(seconds) {
+    if (!isFinite(seconds) || seconds < 0) seconds = 0;
+    const m = Math.floor(seconds / 60);
+    const s = Math.floor(seconds % 60);
+    return m + ":" + String(s).padStart(2, "0");
+  }
+
+  function fmtAgo(iso) {
+    if (!iso) return "—";
+    const seconds = Math.max(0, (Date.now() - new Date(iso + "Z").getTime()) / 1000);
+    if (seconds < 60) return "just now";
+    if (seconds < 3600) return Math.floor(seconds / 60) + " min ago";
+    if (seconds < 86400) return Math.floor(seconds / 3600) + " h ago";
+    return Math.floor(seconds / 86400) + " d ago";
+  }
+
+  function statusChip(status) {
+    return '<span class="chip chip-' + escapeHtml(status || "draft") + '">' + escapeHtml(status || "—") + "</span>";
+  }
+
+  /* ---------- toast ---------- */
+
+  function toastStack() {
+    let stack = document.querySelector(".toast-stack");
+    if (!stack) {
+      stack = document.createElement("div");
+      stack.className = "toast-stack";
+      document.body.appendChild(stack);
+    }
+    return stack;
+  }
+
+  function toast(message, kind = "info", title = null) {
+    const element = document.createElement("div");
+    element.className = "toast " + kind;
+    const icon = kind === "success" ? ICONS.check : kind === "error" ? ICONS.alert :
+      kind === "warning" ? ICONS.alert : ICONS.info;
+    element.innerHTML = icon +
+      '<div><b>' + escapeHtml(title || (kind === "error" ? "Error" : "Notice")) + "</b>" +
+      '<div class="msg">' + escapeHtml(message) + "</div></div>";
+    toastStack().appendChild(element);
+    setTimeout(() => {
+      element.classList.add("leaving");
+      setTimeout(() => element.remove(), 260);
+    }, kind === "error" ? 7000 : 4200);
+  }
+
+  /* ---------- confirm dialog ---------- */
+
+  function confirmDialog({ title, message, confirmText = "Confirm", danger = false }) {
+    return new Promise((resolve) => {
+      const backdrop = document.createElement("div");
+      backdrop.className = "modal-backdrop";
+      backdrop.innerHTML =
+        '<div class="modal" style="width:min(420px,100%)">' +
+        '<div class="modal-head"><h2>' + escapeHtml(title) + "</h2></div>" +
+        '<div class="modal-body" style="color:var(--text-dim)">' + escapeHtml(message) + "</div>" +
+        '<div class="modal-foot"><button class="btn btn-ghost" data-act="cancel">Cancel</button>' +
+        '<button class="btn ' + (danger ? "btn-danger" : "btn-primary") + '" data-act="ok">' +
+        escapeHtml(confirmText) + "</button></div></div>";
+      document.body.appendChild(backdrop);
+      backdrop.addEventListener("click", (event) => {
+        const act = event.target.closest("[data-act]")?.dataset.act;
+        if (act) { backdrop.remove(); resolve(act === "ok"); }
+        else if (event.target === backdrop) { backdrop.remove(); resolve(false); }
+      });
+    });
+  }
+
+  /* ---------- icons ---------- */
+
+  const ICONS = {
+    logo: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3v10.6a3.5 3.5 0 1 0 2 3.15c0-.06 0-.11-.01-.17V7.5c1.3.35 2.4 1.1 3 2.3.2.4.7.5 1 .3.4-.2.5-.7.3-1-.9-1.9-2.6-3-4.3-3.3V3.8c0-.5-.4-.8-.8-.8s-.8.3-.8.8v.3c-2 .3-3.5 1.6-3.5 3.5 0 1.8 1.3 2.9 3.5 3.6v4.5a3.5 3.5 0 1 0 2 3.2" stroke="#fff" stroke-width="1.7" stroke-linecap="round" opacity="0"/>' +
+      '<path d="M4 10h2l2-3 2.5 8L13 9l2 5h5" stroke="#fff" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    dashboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+    models: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4m0 4c2.5 0 4 1.1 4 2.7S14.5 14 12 14s-4 1-4 2.6S9.5 19 12 19m0-11c-2.5 0-4 1.1-4 2.7m4 4.3v0"/><circle cx="12" cy="3.2" r="0" /></svg>',
+    studio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2.2l2-6 3 13 3-10 2 3H21"/></svg>',
+    uploads: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>',
+    history: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2.5"/></svg>',
+    gpu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="8" cy="12" r="2.6"/><path d="M14 9.5h4.5M14 14.5h4.5M5 18v2m6-2v2m6-2v2"/></svg>',
+    storage: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 17H2z"/><path d="M12 10v4m0 3.2v.1"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.2v.1"/></svg>',
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M4 19h16"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3m-8 0l1 13h8l1-13"/></svg>',
+    wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2l2-5 3 10 3-13 3 9 2-3h3"/></svg>',
+    training: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M12 3v9h9" opacity="0"/><path d="M12 3a9 9 0 0 1 9 9l-9-1z" fill="currentColor" opacity=".3" stroke="none"/></svg>',
+    pencil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19.5 7.5a2.1 2.1 0 0 0-3-3L5 16l-1 4z"/><path d="M13.5 6.5l3 3"/></svg>',
+  };
+
+  /* ---------- shell (sidebar + topbar) ---------- */
+
+  const NAV = [
+    { id: "dashboard", label: "Dashboard", href: "#/dashboard", icon: "dashboard" },
+    { id: "models", label: "Voice Models", href: "#/models", icon: "models" },
+    { id: "studio", label: "Conversion Studio", href: "#/studio", icon: "studio" },
+    { id: "uploads", label: "Audio Library", href: "#/uploads", icon: "uploads" },
+    { id: "history", label: "History", href: "#/history", icon: "history" },
+  ];
+
+  function renderShell() {
+    const shellHost = document.getElementById("shell");
+    if (!shellHost) return false;
+    const page = shellHost.dataset.page || "dashboard";
+    const navItems = NAV.map((item) =>
+      '<a class="nav-item' + (item.id === page ? " active" : "") + '" data-page="' + item.id + '" href="' + item.href + '">' +
+      ICONS[item.icon] + "<span>" + item.label + "</span>" +
+      (item.id === "models" ? '<span class="nav-count" id="nav-model-count">0</span>' : "") +
+      (item.id === "history" ? '<span class="nav-count" id="nav-job-count">0</span>' : "") +
+      "</a>"
+    ).join("");
+
+    shellHost.outerHTML =
+      '<div class="shell">' +
+      '<aside class="sidebar" id="sidebar">' +
+      '<div class="brand"><div class="brand-logo">' + ICONS.logo + '</div>' +
+      '<div><div class="brand-name">RVC Studio</div><div class="brand-sub">Voice AI Workstation</div></div></div>' +
+      '<nav class="nav"><div class="nav-label">Workspace</div>' + navItems + "</nav>" +
+      '<div class="sidebar-footer"><div class="gpu-pill offline" id="gpu-pill">' +
+      '<span class="dot"></span><div class="meta"><b>AI service offline</b><span>checking…</span></div></div></div>' +
+      "</aside>" +
+      '<div class="main">' +
+      '<header class="topbar">' +
+      '<button class="btn btn-ghost btn-icon menu-btn" id="menu-btn" aria-label="Menu">' +
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
+      '<div><h1 id="page-title">' + (shellHost.dataset.title || "") + "</h1>" +
+      '<div class="subtitle" id="page-subtitle">' + (shellHost.dataset.subtitle || "") + "</div></div>" +
+      '<div class="topbar-actions" id="topbar-actions"></div>' +
+      "</header>" +
+      '<main class="content" id="content"></main>' +
+      "</div></div>";
+
+    const menuButton = document.getElementById("menu-btn");
+    const sidebar = document.getElementById("sidebar");
+    menuButton?.addEventListener("click", () => sidebar.classList.toggle("open"));
+    document.addEventListener("click", (event) => {
+      if (sidebar.classList.contains("open") && !sidebar.contains(event.target) &&
+          !menuButton.contains(event.target)) sidebar.classList.remove("open");
+    });
+    return true;
+  }
+
+  /* ---------- worker status polling ---------- */
+
+  let lastWorkerState = null;
+
+  async function pollWorkerStatus() {
+    const result = await api("/api/worker-status");
+    if (!result.ok) return;
+    const pill = document.getElementById("gpu-pill");
+    if (!pill) return;
+    const state = result.data;
+    const capabilities = state.capabilities || {};
+    const changed = JSON.stringify(state) !== JSON.stringify(lastWorkerState);
+    lastWorkerState = state;
+    if (state.online) {
+      pill.className = "gpu-pill online";
+      pill.querySelector(".meta b").textContent = "AI service online";
+      const bits = [];
+      if (capabilities.gpu && capabilities.device_name) bits.push(capabilities.device_name);
+      else bits.push("CPU");
+      if (capabilities.rvc_ready) bits.push("RVC ready");
+      if (capabilities.separation_ready) bits.push("PyMSS ready");
+      pill.querySelector(".meta span").textContent = bits.join(" · ") +
+        (state.current_job_id ? " · job #" + state.current_job_id : "");
+    } else {
+      pill.className = "gpu-pill offline";
+      pill.querySelector(".meta b").textContent = "AI service offline";
+      pill.querySelector(".meta span").textContent =
+        state.last_seen ? "last seen " + fmtAgo(state.last_seen) : "no worker has connected yet";
+    }
+    if (changed) document.dispatchEvent(new CustomEvent("rvc:worker-status", { detail: state }));
+  }
+
+  /* ---------- nav counters ---------- */
+
+  async function pollNavCounts() {
+    const result = await api("/api/stats");
+    if (!result.ok) return;
+    const modelCount = document.getElementById("nav-model-count");
+    const jobCount = document.getElementById("nav-job-count");
+    if (modelCount) modelCount.textContent = result.data.models.total;
+    if (jobCount) jobCount.textContent = result.data.jobs.total;
+    const storagePill = document.getElementById("storage-pill");
+    if (storagePill) {
+      const storage = result.data.storage;
+      storagePill.textContent =
+        fmtBytes(storage.used_bytes) + " / " + fmtBytes(storage.quota_bytes);
+    }
+  }
+
+  /* ---------- boot ---------- */
+
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!renderShell()) return; /* login view: no shell, no polling */
+    pollWorkerStatus();
+    pollNavCounts();
+    setInterval(pollWorkerStatus, 15000);
+    setInterval(pollNavCounts, 20000);
+  });
+
+  window.RVC = Object.assign(window.RVC || {}, {
+    escapeHtml, fmtBytes, fmtDuration, fmtClock, fmtAgo, statusChip,
+    toast, confirmDialog, ICONS,
+  });
+})();
+</script>
+<script>
+/* ===== SPA core: page registry + guards ===== */
+/* RVC Studio — SPA core: page registry, per-page guards, router primitives.
+   Everything below used to live in separate HTML pages; the controllers
+   register their entry function here and the router calls it per view. */
+
+(function () {
+  const PAGE_META = {
+    dashboard: { title: "Dashboard", subtitle: "Overview of your voice-AI workspace" },
+    models: { title: "Voice Models", subtitle: "Create, train and manage your personal voice models" },
+    studio: { title: "Conversion Studio", subtitle: "Transform any recording with your trained voice models" },
+    uploads: { title: "Audio Library", subtitle: "All uploaded audio — training data and studio inputs" },
+    history: { title: "Processing History", subtitle: "Every training and conversion job with live status" },
+  };
+  const pages = {};
+  const leaveHooks = {};
+  let current = null;
+  let queued = null;
+  let pumping = false;
+
+  function applyMeta(id) {
+    const meta = PAGE_META[id];
+    const host = document.getElementById("shell");
+    if (host) {
+      host.dataset.page = id;
+      host.dataset.title = meta.title;
+      host.dataset.subtitle = meta.subtitle;
+    }
+    document.title = meta.title + " · RVC Studio";
+    const title = document.getElementById("page-title");
+    if (title) title.textContent = meta.title;
+    const subtitle = document.getElementById("page-subtitle");
+    if (subtitle) subtitle.textContent = meta.subtitle;
+    document.querySelectorAll(".nav-item").forEach(function (element) {
+      element.classList.toggle("active", element.dataset.page === id);
+    });
+    const sidebar = document.getElementById("sidebar");
+    if (sidebar) sidebar.classList.remove("open");
+  }
+
+  async function showPageNow(id) {
+    if (typeof pages[id] !== "function") return;
+    if (current && leaveHooks[current]) {
+      try { leaveHooks[current](); } catch (error) { console.warn("leave hook failed", error); }
+    }
+    current = id;
+    applyMeta(id);
+    const content = document.getElementById("content");
+    if (content) content.innerHTML = "";
+    await pages[id]();
+  }
+
+  /* Serialised + coalesced navigation: only the latest requested page
+     renders, and entries run one after another so a slow page render can
+     never overwrite a newer view. */
+  function pump() {
+    if (pumping) return;
+    pumping = true;
+    (async function () {
+      try {
+        while (queued) {
+          const id = queued;
+          queued = null;
+          if (id !== current) await showPageNow(id);
+        }
+      } finally { pumping = false; }
+    })();
+  }
+
+  window.RVC = Object.assign(window.RVC || {}, {
+    PAGE_META,
+    registerPage(id, entry) { pages[id] = entry; },
+    onLeave(id, hook) { leaveHooks[id] = hook; },
+    currentPage() { return current; },
+    maybe(id, fn) { if (current === id) { fn(); return true; } return false; },
+    requestShow(id) {
+      if (!(id in PAGE_META)) return;
+      queued = id;
+      pump();
+    },
+    param(name) {
+      let value = new URLSearchParams(location.search).get(name);
+      if (value === null && location.hash.indexOf("?") >= 0) {
+        value = new URLSearchParams(location.hash.split("?")[1] || "").get(name);
+      }
+      return value;
+    },
+  });
+})();
+</script>
+<script>
+/* ===== waveform component (was js/waveform.js) ===== */
+/* RVC Studio — waveform rendering from decoded audio (real peaks, canvas). */
+
+(function () {
+  const sharedContext = new (window.AudioContext || window.webkitAudioContext)();
+
+  /* Decode a URL and reduce it to min/max peak pairs. */
+  async function computePeaks(url, buckets = 240) {
+    const response = await fetch(url, { headers: siteKeyHeader() });
+    if (!response.ok) throw new Error("cannot fetch audio (" + response.status + ")");
+    const raw = await response.arrayBuffer();
+    const buffer = await sharedContext.decodeAudioData(raw.slice(0));
+    const channel = buffer.getChannelData(0);
+    const size = Math.floor(channel.length / buckets) || 1;
+    const peaks = new Float32Array(buckets * 2);
+    let max = 0.0001;
+    for (let bucket = 0; bucket < buckets; bucket++) {
+      let lo = Infinity, hi = -Infinity;
+      const start = bucket * size;
+      const end = Math.min(start + size, channel.length);
+      for (let i = start; i < end; i++) {
+        const value = channel[i];
+        if (value < lo) lo = value;
+        if (value > hi) hi = value;
+      }
+      if (!isFinite(lo)) { lo = 0; hi = 0; }
+      peaks[bucket * 2] = lo;
+      peaks[bucket * 2 + 1] = hi;
+      max = Math.max(max, Math.abs(lo), Math.abs(hi));
+    }
+    return { peaks, max, duration: buffer.duration, sampleRate: buffer.sampleRate };
+  }
+
+  function siteKeyHeader() {
+    const key = localStorage.getItem("rvs_site_key");
+    return key ? { "X-Site-Key": key } : {};
+  }
+
+  class Waveform {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.context = canvas.getContext("2d");
+      this.peaks = null;
+      this.progress = 0; // 0..1
+      this.resize = this.resize.bind(this);
+      window.addEventListener("resize", this.resize);
+    }
+
+    setData(peaks, max) {
+      this.peaks = peaks;
+      this.max = max || 1;
+      this.resize();
+    }
+
+    resize() {
+      const ratio = window.devicePixelRatio || 1;
+      const rect = this.canvas.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return;
+      this.canvas.width = Math.round(rect.width * ratio);
+      this.canvas.height = Math.round(rect.height * ratio);
+      this.draw();
+    }
+
+    setProgress(ratio) {
+      this.progress = Math.min(Math.max(ratio || 0, 0), 1);
+      this.draw();
+    }
+
+    draw() {
+      const ctx = this.context;
+      const width = this.canvas.width;
+      const height = this.canvas.height;
+      ctx.clearRect(0, 0, width, height);
+      if (!this.peaks || !this.peaks.length) {
+        ctx.fillStyle = "rgba(148,163,199,.15)";
+        ctx.fillRect(0, height / 2 - 1, width, 2);
+        return;
+      }
+
+      const count = this.peaks.length / 2;
+      const barSpace = width / count;
+      const barWidth = Math.max(1, Math.floor(barSpace * 0.72));
+      const mid = height / 2;
+      const scale = (height / 2 - 4) / this.max;
+
+      const played = ctx.createLinearGradient(0, 0, 0, height);
+      played.addColorStop(0, "#a78bfa");
+      played.addColorStop(0.5, "#8b5cf6");
+      played.addColorStop(1, "#3b82f6");
+      const upcoming = "rgba(148, 163, 199, 0.34)";
+
+      const cutoff = this.progress * count;
+      for (let i = 0; i < count; i++) {
+        const lo = this.peaks[i * 2];
+        const hi = this.peaks[i * 2 + 1];
+        const x = i * barSpace + (barSpace - barWidth) / 2;
+        const top = mid - hi * scale;
+        const bottom = mid - lo * scale;
+        const barHeight = Math.max(1.2, bottom - top);
+        ctx.fillStyle = i < cutoff ? played : upcoming;
+        ctx.beginPath();
+        const radius = Math.min(barWidth / 2, 2);
+        roundRect(ctx, x, top, barWidth, barHeight, radius);
+        ctx.fill();
+      }
+    }
+
+    destroy() {
+      window.removeEventListener("resize", this.resize);
+    }
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(x, y, w, h, r);
+      return;
+    }
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+  }
+
+  window.RVC = Object.assign(window.RVC || {}, { Waveform, computePeaks });
+})();
+</script>
+<script>
+/* ===== audio player component (was js/player.js) ===== */
+/* RVC Studio — audio player component (play/pause, seek, volume, waveform). */
+
+(function () {
+  const { Waveform, computePeaks, fmtClock, ICONS } = window.RVC;
+
+  class Player {
+    /* container: element to mount into; source: {url, name, badge, duration} */
+    constructor(container, options = {}) {
+      this.options = options;
+      this.container = container;
+      this.container.classList.add("player");
+      this.duration = options.duration || null;
+      this.state = "loading"; // loading | ready | error
+      this.buildDom();
+      this.load(options.url);
+    }
+
+    buildDom() {
+      this.container.innerHTML =
+        '<div class="player-head">' +
+        '<span class="player-badge" data-badge></span>' +
+        '<span class="player-title" data-title></span>' +
+        '<span class="time-label" data-total style="margin-left:auto"></span></div>' +
+        '<div class="waveform-wrap" data-wave><canvas></canvas>' +
+        '<div class="waveform-loading" data-loading><span class="spinner"></span> decoding…</div></div>' +
+        '<div class="player-controls">' +
+        '<button class="play-btn" data-play disabled>' + ICONS.play + "</button>" +
+        '<span class="time-label" data-time>0:00</span>' +
+        '<div class="volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" opacity=".8"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>' +
+        '<input class="range" type="range" min="0" max="100" value="90" data-volume></div></div>';
+
+      this.badge = this.container.querySelector("[data-badge]");
+      this.title = this.container.querySelector("[data-title]");
+      this.totalLabel = this.container.querySelector("[data-total]");
+      this.timeLabel = this.container.querySelector("[data-time]");
+      this.playButton = this.container.querySelector("[data-play]");
+      this.volumeInput = this.container.querySelector("[data-volume]");
+      this.waveHost = this.container.querySelector("[data-wave]");
+      this.loadingEl = this.container.querySelector("[data-loading]");
+      this.waveform = new Waveform(this.container.querySelector("canvas"));
+
+      this.badge.textContent = this.options.badge || "audio";
+      this.title.textContent = this.options.name || "unknown";
+      this.totalLabel.textContent = this.options.duration ? fmtClock(this.options.duration) : "—";
+
+      this.audio = new Audio();
+      this.audio.preload = "auto";
+      this.audio.crossOrigin = "use-credentials";
+      this.audio.src = this.options.url;
+      this.audio.volume = 0.9;
+
+      this.audio.addEventListener("loadedmetadata", () => {
+        if (isFinite(this.audio.duration) && this.audio.duration > 0) {
+          this.duration = this.audio.duration;
+          this.totalLabel.textContent = fmtClock(this.duration);
+        }
+      });
+      this.audio.addEventListener("timeupdate", () => {
+        this.timeLabel.textContent = fmtClock(this.audio.currentTime);
+        if (this.duration) this.waveform.setProgress(this.audio.currentTime / this.duration);
+      });
+      this.audio.addEventListener("ended", () => this.setPlaying(false));
+      this.audio.addEventListener("error", () => {
+        if (this.state === "loading") this.setError("cannot load audio");
+      });
+
+      this.playButton.addEventListener("click", () => this.toggle());
+      this.volumeInput.addEventListener("input", () => {
+        this.audio.volume = this.volumeInput.value / 100;
+      });
+      this.waveHost.addEventListener("click", (event) => {
+        if (!this.duration || this.state !== "ready") return;
+        const rect = this.waveHost.getBoundingClientRect();
+        const ratio = (event.clientX - rect.left) / rect.width;
+        this.audio.currentTime = Math.min(Math.max(ratio, 0), 1) * this.duration;
+        this.waveform.setProgress(ratio);
+      });
+    }
+
+    async load(url) {
+      try {
+        const data = await computePeaks(url);
+        this.waveform.setData(data.peaks, data.max);
+        if (!this.duration) {
+          this.duration = data.duration;
+          this.totalLabel.textContent = fmtClock(data.duration);
+        }
+        this.loadingEl.remove();
+        this.state = "ready";
+        this.playButton.disabled = false;
+      } catch (error) {
+        // Waveform decoding can fail on codecs the browser lacks; playback may still work.
+        if (this.audio.error) {
+          this.setError(error.message);
+        } else {
+          this.loadingEl.textContent = "waveform unavailable";
+          this.state = "ready";
+          this.playButton.disabled = false;
+        }
+      }
+    }
+
+    setError(message) {
+      this.state = "error";
+      if (this.loadingEl) this.loadingEl.innerHTML = "⚠ " + message;
+      this.playButton.disabled = true;
+    }
+
+    setPlaying(playing) {
+      this.playButton.innerHTML = playing ? ICONS.pause : ICONS.play;
+      this.playButton.setAttribute("aria-label", playing ? "Pause" : "Play");
+    }
+
+    toggle() {
+      if (this.state !== "ready") return;
+      if (this.audio.paused) {
+        this.audio.play().then(() => this.setPlaying(true)).catch(() => {});
+      } else {
+        this.audio.pause();
+        this.setPlaying(false);
+      }
+    }
+
+    destroy() {
+      this.audio.pause();
+      this.audio.src = "";
+      this.waveform.destroy();
+    }
+  }
+
+  window.RVC = Object.assign(window.RVC || {}, { Player });
+})();
+</script>
+<script>
+/* ===== dashboard controller (was js/dashboard.js) ===== */
+/* RVC Studio — dashboard: stats, training status, recent projects, storage. */
+
+(function () {
+  const { api, escapeHtml, fmtBytes, fmtDuration, fmtAgo, statusChip, ICONS, toast } = window.RVC;
+  const root = () => document.getElementById("content");
+  let refreshTimer = null;
+
+  async function render() {
+    const result = await api("/api/stats");
+    if (!result.ok) {
+      root().innerHTML =
+        '<div class="banner error">' + ICONS.alert + "<div>Could not load dashboard data: " +
+        escapeHtml(result.data?.error || result.status) + "</div></div>";
+      return;
+    }
+    const stats = result.data;
+    root().innerHTML = renderBanner(stats) + renderStatCards(stats) + renderMain(stats);
+    drawActivity(stats.activity || []);
+    scheduleRefresh();
+  }
+
+  function renderBanner(stats) {
+    if (stats.worker.online) return "";
+    return (
+      '<div class="banner warning">' + ICONS.gpu +
+      "<div><b>AI processing service is offline.</b> You can still upload audio and create " +
+      "models — jobs will stay <i>queued</i> until a GPU worker connects. " +
+      "See the deployment guide to start one.</div></div>"
+    );
+  }
+
+  function renderStatCards(stats) {
+    const models = stats.models;
+    const jobs = stats.jobs;
+    return (
+      '<div class="grid grid-4" style="margin-bottom:18px">' +
+      statCard(ICONS.models, "My Voice Models", models.total,
+        "<b>" + models.ready + "</b> ready · <b>" + models.in_progress + "</b> in progress" +
+        (models.failed ? " · <b>" + models.failed + "</b> failed" : "")) +
+      statCard(ICONS.uploads, "Audio Uploads", stats.uploads.count,
+        fmtBytes(stats.uploads.total_bytes) + " stored") +
+      statCard(ICONS.history, "Processing History", jobs.total,
+        (jobs.success_rate !== null ? "<b>" + jobs.success_rate + "%</b> success · " : "") +
+        "<b>" + jobs.active + "</b> active") +
+      statCard(ICONS.storage, "Storage Usage", fmtBytes(stats.storage.used_bytes),
+        '<span id="storage-pill">' + fmtBytes(stats.storage.used_bytes) + " / " +
+        fmtBytes(stats.storage.quota_bytes) + "</span> of quota") +
+      "</div>"
+    );
+  }
+
+  function statCard(icon, label, value, foot) {
+    return (
+      '<div class="card stat-card"><div class="stat-head">' + icon + "<span>" + label +
+      "</span></div><div class='stat-value'>" + value + "</div>" +
+      "<div class='stat-foot'>" + foot + "</div></div>"
+    );
+  }
+
+  function renderMain(stats) {
+    const trainingCard = renderTraining(stats.training);
+    const projectsCard = renderProjects(stats.recent_jobs || []);
+    const workerCard = renderWorker(stats.worker);
+    const storageCard = renderStorage(stats.storage);
+    const uploadsCard = renderUploads(stats.recent_uploads || []);
+    const activityCard = renderActivity(stats.activity || []);
+
+    return (
+      '<div class="grid grid-side">' +
+      '<div class="grid" style="gap:18px">' + trainingCard + projectsCard + activityCard + "</div>" +
+      '<div class="grid" style="gap:18px">' + workerCard + storageCard + uploadsCard + "</div>" +
+      "</div>"
+    );
+  }
+
+  function renderTraining(training) {
+    const active = training.active;
+    if (!active) {
+      const last = training.last;
+      return (
+        '<div class="card"><div class="card-title">' + ICONS.training +
+        "<span>Model Training Status</span></div>" +
+        (last
+          ? '<div class="list-row">' +
+            '<div class="lr-icon">' + ICONS.models + "</div>" +
+            '<div class="lr-main"><b>' + escapeHtml(last.model_name || "model") + "</b>" +
+            "<span>last job #" + last.id + " · " + escapeHtml(last.status) + " · " + fmtAgo(last.created_at) + "</span></div>" +
+            statusChip(last.status) + "</div>" +
+            '<div style="margin-top:14px"><a class="btn btn-ghost btn-sm" href="#/models">Open Voice Models →</a></div>'
+          : emptyBlock("No training yet", "Create a voice model from your recordings to get started.", "/models", "Create a model")) +
+        "</div>"
+      );
+    }
+    const job = active;
+    return (
+      '<div class="card"><div class="card-title">' + ICONS.training +
+      "<span>Model Training Status</span><span class='spacer'></span>" +
+      statusChip(job.status) + "</div>" +
+      '<div style="font-weight:750;font-size:15.5px;margin-bottom:4px">' +
+      escapeHtml(job.model_name || "model") + "</div>" +
+      '<div class="dim" style="color:var(--text-faint);font-size:12px;margin-bottom:12px">' +
+      "job #" + job.id + " · queued " + fmtAgo(job.created_at) +
+      (job.started_at ? " · started " + fmtAgo(job.started_at) : " · waiting for a GPU worker") + "</div>" +
+      '<div class="progress-row"><div class="progress"><div class="progress-bar active" style="width:' +
+      (job.progress || 0) + '%"></div></div><span class="progress-num">' +
+      Math.round(job.progress || 0) + "%</span></div>" +
+      (job.stage
+        ? '<div class="stage-label">stage <b>' + escapeHtml(job.stage) + "</b>" +
+          (job.detail ? "<span>· " + escapeHtml(job.detail) + "</span>" : "") + "</div>"
+        : "") +
+      (job.params?.epochs
+        ? '<div class="kv" style="margin-top:14px"><dt>epochs</dt><dd>' + job.params.epochs + "</dd>" +
+          "<dt>batch size</dt><dd>" + (job.params.batch_size ?? "—") + "</dd>" +
+          "<dt>dataset</dt><dd>" + (job.params.dataset_files ?? "—") + " files</dd></div>"
+        : "") +
+      '<div style="margin-top:14px"><button class="btn btn-danger btn-sm" data-cancel="' + job.id + '">Cancel</button> ' +
+      '<a class="btn btn-ghost btn-sm" href="#/models">Details →</a></div></div>'
+    );
+  }
+
+  function renderProjects(jobs) {
+    if (!jobs.length) {
+      return (
+        '<div class="card"><div class="card-title">' + ICONS.studio +
+        "<span>Recent Projects</span></div>" +
+        emptyBlock("No conversions yet", "Transform a recording with one of your voice models.", "/studio", "Open the Studio") +
+        "</div>"
+      );
+    }
+    const rows = jobs
+      .map((job) => {
+        const action =
+          job.status === "succeeded" && job.output_url
+            ? '<a class="btn btn-ghost btn-sm" href="' + job.output_url + "?download=1\">" + ICONS.download + " Download</a>"
+            : job.status === "running" || job.status === "queued"
+              ? '<button class="btn btn-danger btn-sm" data-cancel="' + job.id + '">Cancel</button>'
+              : "";
+        return (
+          '<div class="list-row">' +
+          '<div class="lr-icon">' + (job.status === "succeeded" ? ICONS.check : ICONS.studio) + "</div>" +
+          '<div class="lr-main"><b>' + escapeHtml(job.input_name || "audio") + "</b>" +
+          "<span>→ " + escapeHtml(job.model_name || "model") + " · #" + job.id + "</span></div>" +
+          '<div class="lr-side">' + statusChip(job.status) + "<br>" + fmtAgo(job.created_at) + "</div>" +
+          '<div class="row-actions" style="display:flex">' + action + "</div></div>"
+        );
+      })
+      .join("");
+    return (
+      '<div class="card"><div class="card-title">' + ICONS.studio + "<span>Recent Projects</span>" +
+      '<span class="spacer"></span><a class="btn btn-ghost btn-sm" href="#/studio">New conversion</a></div>' +
+      rows + '<div style="margin-top:12px"><a class="btn btn-ghost btn-sm" href="#/history">Full history →</a></div></div>'
+    );
+  }
+
+  function renderWorker(worker) {
+    const caps = worker.capabilities || {};
+    const rows = [
+      ["status", worker.online ? "online" : "offline"],
+      ["worker", worker.worker_id || "—"],
+      ["compute", caps.gpu ? escapeHtml(caps.device_name || "GPU") : caps.gpu === false ? "CPU" : "—"],
+      ["RVC", caps.rvc_ready === true ? "ready" : caps.rvc_ready === false ? "not ready" : "—"],
+      ["separation", caps.separation_ready === true ? "ready" : caps.separation_ready === false ? "not ready" : "—"],
+      ["last heartbeat", worker.last_seen ? fmtAgo(worker.last_seen) : "never"],
+    ];
+    return (
+      '<div class="card"><div class="card-title">' + ICONS.gpu + "<span>AI Processing Service</span></div>" +
+      '<dl class="kv">' +
+      rows.map(([key, value]) => "<dt>" + key + "</dt><dd>" + value + "</dd>").join("") +
+      "</dl></div>"
+    );
+  }
+
+  function renderStorage(storage) {
+    const kinds = storage.by_kind || {};
+    const dataset = kinds.dataset || 0;
+    const weights = (kinds.model_weights || 0) + (kinds.model_index || 0);
+    const outputs = kinds.output || 0;
+    const inputs = kinds.convert_input || 0;
+    const total = Math.max(storage.used_bytes, 1);
+    const percent = (value) => Math.min(100, Math.round((value / storage.quota_bytes) * 100)) + "%";
+    return (
+      '<div class="card"><div class="card-title">' + ICONS.storage + "<span>Storage Usage</span></div>" +
+      '<div class="storage-bar">' +
+      (dataset ? '<div class="seg seg-dataset" style="width:' + percent(dataset) + '"></div>' : "") +
+      (weights ? '<div class="seg seg-model" style="width:' + percent(weights) + '"></div>' : "") +
+      (outputs ? '<div class="seg seg-output" style="width:' + percent(outputs) + '"></div>' : "") +
+      (inputs ? '<div class="seg seg-input" style="width:' + percent(inputs) + '"></div>' : "") +
+      "</div>" +
+      '<div class="storage-legend">' +
+      legend("seg-dataset", "training data", dataset) +
+      legend("seg-model", "model weights", weights) +
+      legend("seg-output", "converted audio", outputs) +
+      legend("seg-input", "studio inputs", inputs) +
+      "</div>" +
+      '<div class="dim" style="margin-top:12px;color:var(--text-faint);font-size:12px">' +
+      fmtBytes(storage.used_bytes) + " of " + fmtBytes(storage.storage.quota_bytes || "") +
+      " (" + Math.round(storage.usage_ratio * 100) + "%) used</div></div>"
+    );
+  }
+
+  function legend(cls, label, bytes) {
+    return '<span class="leg"><i class="' + cls + '"></i>' + label + " · " + fmtBytes(bytes) + "</span>";
+  }
+
+  function renderUploads(uploads) {
+    if (!uploads.length) {
+      return (
+        '<div class="card"><div class="card-title">' + ICONS.uploads + "<span>Recent Uploads</span></div>" +
+        '<div class="empty" style="padding:22px"><div class="e-title">Nothing uploaded yet</div>' +
+        '<div class="e-hint">WAV, MP3 and FLAC are supported.</div></div></div>'
+      );
+    }
+    const rows = uploads
+      .map(
+        (upload) =>
+          '<div class="list-row"><div class="lr-icon">' + ICONS.wave + "</div>" +
+          '<div class="lr-main"><b>' + escapeHtml(upload.original_name) + "</b>" +
+          "<span>" + fmtBytes(upload.size_bytes) +
+          (upload.duration_seconds ? " · " + fmtDuration(upload.duration_seconds) : "") +
+          (upload.model_name ? " · " + escapeHtml(upload.model_name) : "") + "</span></div>" +
+          '<div class="lr-side">' + fmtAgo(upload.created_at) + "</div></div>"
+      )
+      .join("");
+    return (
+      '<div class="card"><div class="card-title">' + ICONS.uploads + "<span>Recent Uploads</span>" +
+      '<span class="spacer"></span><a class="btn btn-ghost btn-sm" href="#/uploads">Library →</a></div>' + rows + "</div>"
+    );
+  }
+
+  function renderActivity(activity) {
+    return (
+      '<div class="card"><div class="card-title">' + ICONS.wave + "<span>Activity — last 14 days</span></div>" +
+      '<canvas id="activity-chart" height="150" style="width:100%"></canvas>' +
+      '<div class="storage-legend" style="margin-top:10px">' +
+      '<span class="leg"><i class="seg-model"></i>training jobs</span>' +
+      '<span class="leg"><i class="seg-output"></i>conversions</span></div></div>'
+    );
+  }
+
+  function drawActivity(activity) {
+    const canvas = document.getElementById("activity-chart");
+    if (!canvas) return;
+    const ratio = window.devicePixelRatio || 1;
+    const width = canvas.parentElement.clientWidth - 2;
+    const height = 150;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    canvas.style.width = width + "px";
+    const ctx = canvas.getContext("2d");
+    ctx.scale(ratio, ratio);
+    ctx.clearRect(0, 0, width, height);
+
+    const max = Math.max(1, ...activity.map((day) => day.train + day.convert));
+    const padding = { left: 26, bottom: 20, top: 8, right: 4 };
+    const chartWidth = width - padding.left - padding.right;
+    const chartHeight = height - padding.top - padding.bottom;
+    const slot = chartWidth / activity.length;
+    const barWidth = Math.max(4, Math.min(22, slot * 0.52));
+
+    // horizontal grid lines
+    ctx.strokeStyle = "rgba(148,163,199,.12)";
+    ctx.fillStyle = "#6d7688";
+    ctx.font = "10px " + "ui-monospace, monospace";
+    ctx.textAlign = "right";
+    for (let level = 0; level <= max; level++) {
+      if (max > 6 && level % 2 !== 0 && level !== max) continue;
+      const y = padding.top + chartHeight - (level / max) * chartHeight;
+      ctx.beginPath();
+      ctx.moveTo(padding.left, y);
+      ctx.lineTo(width - padding.right, y);
+      ctx.stroke();
+      ctx.fillText(String(level), padding.left - 6, y + 3);
+    }
+
+    activity.forEach((day, index) => {
+      const x = padding.left + index * slot + (slot - barWidth) / 2;
+      const trainHeight = (day.train / max) * chartHeight;
+      const convertHeight = (day.convert / max) * chartHeight;
+      const gradient1 = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartHeight);
+      gradient1.addColorStop(0, "#3b82f6");
+      gradient1.addColorStop(1, "rgba(59,130,246,.25)");
+      const gradient2 = ctx.createLinearGradient(0, padding.top, 0, padding.top + chartHeight);
+      gradient2.addColorStop(0, "#10b981");
+      gradient2.addColorStop(1, "rgba(16,185,129,.25)");
+
+      let y = padding.top + chartHeight;
+      if (day.train) {
+        ctx.fillStyle = gradient1;
+        roundBar(ctx, x, y - trainHeight, barWidth, trainHeight, 3);
+        ctx.fill();
+        y -= trainHeight + 1;
+      }
+      if (day.convert) {
+        ctx.fillStyle = gradient2;
+        roundBar(ctx, x, y - convertHeight, barWidth, convertHeight, 3);
+        ctx.fill();
+      }
+      if (index % 2 === 0 || activity.length < 8) {
+        ctx.fillStyle = "#6d7688";
+        ctx.textAlign = "center";
+        ctx.font = "9.5px " + "ui-monospace, monospace";
+        ctx.fillText(day.day.slice(5), padding.left + index * slot + slot / 2, height - 6);
+        ctx.textAlign = "right";
+      }
+    });
+  }
+
+  function roundBar(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+    else ctx.rect(x, y, w, h);
+  }
+
+  function emptyBlock(title, hint, href, cta) {
+    return (
+      '<div class="empty">' + ICONS.wave +
+      '<div class="e-title">' + title + "</div>" +
+      '<div class="e-hint">' + hint + "</div>" +
+      '<a class="btn btn-primary btn-sm" href="' + href + '">' + cta + "</a></div>"
+    );
+  }
+
+  document.addEventListener("click", async (event) => {
+    const cancelButton = event.target.closest("[data-cancel]");
+    if (!cancelButton) return;
+    const jobId = cancelButton.dataset.cancel;
+    const confirmed = await window.RVC.confirmDialog({
+      title: "Cancel job?",
+      message: "Job #" + jobId + " will stop. Work already spent is not recoverable.",
+      confirmText: "Cancel job",
+      danger: true,
+    });
+    if (!confirmed) return;
+    const result = await api("/api/jobs/" + jobId + "/cancel", { method: "POST" });
+    if (result.ok) toast("Job #" + jobId + " cancel requested.", "success", "Canceled");
+    else toast(result.data?.error || "cancel failed", "error");
+    render();
+  });
+
+  function scheduleRefresh() {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => window.RVC.maybe("dashboard", render), 5000);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) clearTimeout(refreshTimer);
+    else window.RVC.maybe("dashboard", render);
+  });
+
+  window.RVC.registerPage("dashboard", render);
+})();
+</script>
+<script>
+/* ===== voice models controller (was js/models.js) ===== */
+/* RVC Studio — voice models: wizard (create + upload + train), cards, dataset manager. */
+
+(function () {
+  const { api, uploadFile, fileDuration, escapeHtml, fmtBytes, fmtDuration, fmtAgo,
+          statusChip, toast, confirmDialog, ICONS } = window.RVC;
+  const root = () => document.getElementById("content");
+
+  let models = [];
+  let refreshTimer = null;
+  let expandedModel = null;
+
+  /* ================= page render ================= */
+
+  async function render() {
+    const result = await api("/api/models");
+    if (!result.ok) {
+      root().innerHTML = '<div class="banner error">' + ICONS.alert +
+        "<div>" + escapeHtml(result.data?.error || "cannot load models") + "</div></div>";
+      return;
+    }
+    models = result.data.models;
+    const anyActive = models.some((model) => model.active_job);
+    root().innerHTML =
+      '<div style="display:flex;gap:12px;align-items:center;margin-bottom:18px;flex-wrap:wrap">' +
+      '<div style="color:var(--text-dim);font-size:13px">' + models.length +
+      (models.length === 1 ? " model" : " models") + " · <b>" +
+      models.filter((model) => model.status === "ready").length + "</b> ready for conversion</div>" +
+      '<div style="margin-left:auto;display:flex;gap:10px">' +
+      '<button class="btn btn-primary" id="new-model-btn">' + ICONS.plus + " New Voice Model</button>" +
+      "</div></div>" +
+      (anyActive || models.some((m) => m.active_job)
+        ? '<div class="banner info">' + ICONS.training +
+          "<div>Live training progress is shown on each card while jobs run.</div></div>"
+        : "") +
+      (models.length === 0
+        ? '<div class="card">' + emptyBlock() + "</div>"
+        : '<div class="grid grid-3">' + models.map(renderCard).join("") + "</div>");
+
+    document.getElementById("new-model-btn")?.addEventListener("click", openWizard);
+    bindCardEvents();
+    scheduleRefresh();
+  }
+
+  function emptyBlock() {
+    return (
+      '<div class="empty">' + ICONS.models +
+      '<div class="e-title">No voice models yet</div>' +
+      '<div class="e-hint">Record 10+ minutes of your voice, upload the files, and let the GPU worker train a model.</div>' +
+      '<button class="btn btn-primary" id="empty-cta">Create your first model</button></div>'
+    );
+  }
+
+  function renderCard(model) {
+    const job = model.active_job;
+    const training = model.status === "queued" || model.status === "training";
+    return (
+      '<div class="card" data-card="' + model.id + '" style="display:flex;flex-direction:column">' +
+      '<div style="display:flex;align-items:flex-start;gap:10px">' +
+      '<div style="flex:1;min-width:0">' +
+      '<div style="font-weight:800;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
+      escapeHtml(model.name) + "</div>" +
+      '<div class="dim" style="color:var(--text-faint);font-size:12px;margin-top:2px">' +
+      model.sample_rate + " · v2 · f0: " + escapeHtml(model.f0_method) + (model.trained_at ? " · trained " + fmtAgo(model.trained_at) : "") +
+      "</div></div>" + statusChip(model.status) + "</div>" +
+
+      (job
+        ? '<div style="margin-top:14px">' +
+          '<div class="progress-row"><div class="progress"><div class="progress-bar active" style="width:' +
+          (job.progress || 0) + '%"></div></div><span class="progress-num">' +
+          Math.round(job.progress || 0) + "%</span></div>" +
+          '<div class="stage-label">job #' + job.id + " · stage <b>" + escapeHtml(job.stage || "queued") + "</b>" +
+          (job.detail ? "<span>· " + escapeHtml(job.detail) + "</span>" : "") + "</div>" +
+          (training ? '<div style="margin-top:10px"><button class="btn btn-danger btn-sm" data-cancel="' + job.id + '">Cancel training</button></div>' : "") +
+          "</div>"
+        : "") +
+
+      '<dl class="kv" style="margin-top:14px">' +
+      "<dt>dataset</dt><dd>" + model.dataset_files + " files · " + fmtDuration((model.dataset_minutes || 0) * 60) + "</dd>" +
+      "<dt>epochs</dt><dd>" + model.epochs + (model.save_every_epochs ? " · save every " + model.save_every_epochs : "") + "</dd>" +
+      "<dt>batch size</dt><dd>" + model.batch_size + "</dd>" +
+      "<dt>f0 method</dt><dd>" + escapeHtml(model.f0_method) + "</dd>" +
+      (model.weights
+        ? "<dt>weights</dt><dd>" + fmtBytes(model.weights.size_bytes) + " · " + fmtAgo(model.weights.created_at) + "</dd>"
+        : "") +
+      "</dl>" +
+
+      (model.description ? '<div class="detail-box" style="font-size:12.5px;color:var(--text-dim)">' +
+        escapeHtml(model.description) + "</div>" : "") +
+
+      (model.status === "failed" && !job
+        ? '<div class="banner error" style="margin:12px 0 0">' + ICONS.alert +
+          "<div>Last training failed. Check history for details, then retry.</div></div>"
+        : "") +
+
+      '<div style="margin-top:auto;padding-top:16px;display:flex;gap:8px;flex-wrap:wrap">' +
+      (model.status === "ready"
+        ? '<a class="btn btn-primary btn-sm" href="#/studio?model=' + model.id + '">' + ICONS.studio + " Use in Studio</a>"
+        : "") +
+      (!job && (model.status === "draft" || model.status === "failed")
+        ? '<button class="btn btn-primary btn-sm" data-train="' + model.id + '">' + ICONS.training + " Start training</button>"
+        : "") +
+      (!job && model.status === "ready"
+        ? '<button class="btn btn-ghost btn-sm" data-train="' + model.id + '">' + ICONS.training + " Retrain</button>"
+        : "") +
+      (model.dataset_files > 0
+        ? '<button class="btn btn-ghost btn-sm" data-dataset="' + model.id + '">Dataset (' + model.dataset_files + ")</button>"
+        : '<button class="btn btn-ghost btn-sm" data-dataset="' + model.id + '">Add recordings</button>') +
+      "</div>" +
+
+      '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">' +
+      (model.weights ? '<a class="btn btn-ghost btn-sm" href="' + model.weights_url + "?download=1\">" + ICONS.download + " .pth</a>" : "") +
+      (model.index ? '<a class="btn btn-ghost btn-sm" href="' + model.index_url + "?download=1\">" + ICONS.download + " .index</a>" : "") +
+      '<div style="margin-left:auto;display:flex;gap:8px">' +
+      '<button class="btn btn-ghost btn-sm btn-icon" data-rename="' + model.id + '" title="Rename">' + ICONS.pencil + "</button>" +
+      '<button class="btn btn-danger btn-sm btn-icon" data-delete="' + model.id + '" title="Delete">' + ICONS.trash + "</button>" +
+      "</div></div>" +
+
+      (expandedModel === model.id ? '<div data-dataset-panel="' + model.id + '"></div>' : "") +
+      "</div>"
+    );
+  }
+
+  function bindCardEvents() {
+    document.getElementById("empty-cta")?.addEventListener("click", openWizard);
+    root().querySelectorAll("[data-train]").forEach((button) =>
+      button.addEventListener("click", () => startTraining(button.dataset.train)));
+    root().querySelectorAll("[data-delete]").forEach((button) =>
+      button.addEventListener("click", () => deleteModel(button.dataset.delete)));
+    root().querySelectorAll("[data-cancel]").forEach((button) =>
+      button.addEventListener("click", () => cancelJob(button.dataset.cancel)));
+    root().querySelectorAll("[data-dataset]").forEach((button) =>
+      button.addEventListener("click", () => toggleDataset(button.dataset.dataset)));
+    root().querySelectorAll("[data-rename]").forEach((button) =>
+      button.addEventListener("click", () => renameModel(button.dataset.rename)));
+    const expanded = root().querySelector("[data-dataset-panel]");
+    if (expanded) loadDatasetPanel(Number(expanded.dataset.datasetPanel));
+  }
+
+  /* ================= dataset panel ================= */
+
+  async function toggleDataset(modelId) {
+    expandedModel = expandedModel === modelId ? null : modelId;
+    render();
+  }
+
+  async function loadDatasetPanel(modelId) {
+    const host = root().querySelector('[data-dataset-panel="' + modelId + '"]');
+    if (!host) return;
+    host.innerHTML = '<div class="detail-box"><span class="spinner"></span> loading dataset…</div>';
+    const result = await api("/api/models/" + modelId + "/recordings");
+    if (!result.ok) {
+      host.innerHTML = '<div class="detail-box">cannot load recordings</div>';
+      return;
+    }
+    const recordings = result.data.recordings;
+    const totalMinutes = recordings.reduce((sum, item) => sum + (item.duration_seconds || 0), 0) / 60;
+    host.innerHTML =
+      '<hr class="divider">' +
+      '<div class="card-title" style="margin-bottom:10px">' + ICONS.wave +
+      "<span>Training recordings</span><span class='spacer'></span>" +
+      "<span style='font-size:11.5px;color:var(--text-faint)'>" + recordings.length + " files · " +
+      fmtDuration(totalMinutes * 60) + (totalMinutes < 10 ? " · ⚠ under 10 min" : "") + "</span></div>" +
+      (totalMinutes < 10
+        ? '<div class="banner warning" style="margin-bottom:12px">' + ICONS.alert +
+          "<div>RVC recommends at least <b>10 minutes</b> of clean speech for good results.</div></div>"
+        : "") +
+      '<div class="dropzone" data-model-drop="' + modelId + '">' + ICONS.uploads +
+      '<div class="dz-title">Drop recordings here or <span>browse</span></div>' +
+      '<div class="dz-hint">WAV · MP3 · FLAC — clean solo speech works best</div>' +
+      '<input type="file" accept=".wav,.mp3,.flac" multiple></div>' +
+      '<div data-recordings style="margin-top:12px">' +
+      (recordings.length
+        ? recordings.map(renderRecordingRow).join("")
+        : '<div class="empty" style="padding:18px"><div class="e-title">No recordings yet</div>' +
+          '<div class="e-hint">Upload your voice samples above.</div></div>') +
+      "</div>" +
+      '<div style="margin-top:10px"><button class="btn btn-ghost btn-sm" data-attach="' + modelId + '">' +
+      ICONS.plus + " Attach from audio library</button></div>" +
+      '<div data-attach-panel style="margin-top:10px"></div>';
+
+    const dropzone = host.querySelector("[data-model-drop]");
+    const input = dropzone.querySelector("input");
+    dropzone.addEventListener("click", () => input.click());
+    input.addEventListener("change", () => uploadDatasetFiles(modelId, [...input.files]));
+    dropzone.addEventListener("dragover", (event) => { event.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (event) => {
+      event.preventDefault();
+      dropzone.classList.remove("dragover");
+      uploadDatasetFiles(modelId, [...event.dataTransfer.files]);
+    });
+    host.querySelectorAll("[data-remove-recording]").forEach((button) =>
+      button.addEventListener("click", async () => {
+        const confirmed = await confirmDialog({
+          title: "Remove recording?",
+          message: "The file will be deleted from this model's dataset.",
+          confirmText: "Remove",
+          danger: true,
+        });
+        if (!confirmed) return;
+        const response = await api("/api/models/" + modelId + "/recordings/" + button.dataset.removeRecording, { method: "DELETE" });
+        if (response.ok) { toast("Recording removed.", "success"); loadDatasetPanel(modelId); refreshNav(); }
+        else toast(response.data?.error || "failed", "error");
+      }));
+    host.querySelector("[data-attach]")?.addEventListener("click", () => loadAttachPanel(modelId, host));
+  }
+
+  function renderRecordingRow(recording) {
+    return (
+      '<div class="list-row">' +
+      '<button class="mini-play" data-play-url="' + recording.url + '">' + ICONS.play + "</button>" +
+      '<div class="lr-main"><b>' + escapeHtml(recording.original_name) + "</b>" +
+      "<span>" + fmtBytes(recording.size_bytes) +
+      (recording.duration_seconds ? " · " + fmtDuration(recording.duration_seconds) : "") +
+      " · added " + fmtAgo(recording.created_at) + "</span></div>" +
+      '<button class="btn btn-danger btn-sm btn-icon" data-remove-recording="' + recording.id + '">' + ICONS.trash + "</button>" +
+      "</div>"
+    );
+  }
+
+  let sharedPreview = null;
+  document.addEventListener("click", (event) => {
+    const playButton = event.target.closest("[data-play-url]");
+    if (!playButton) return;
+    const url = playButton.dataset.playUrl;
+    if (sharedPreview && !sharedPreview.paused) { sharedPreview.pause(); }
+    if (playButton.dataset.playing === "1") {
+      playButton.dataset.playing = "0";
+      playButton.innerHTML = ICONS.play;
+      return;
+    }
+    document.querySelectorAll("[data-play-url][data-playing='1']").forEach((other) => {
+      other.dataset.playing = "0";
+      other.innerHTML = ICONS.play;
+    });
+    sharedPreview = new Audio(url);
+    sharedPreview.play().then(() => {
+      playButton.dataset.playing = "1";
+      playButton.innerHTML = ICONS.pause;
+      sharedPreview.addEventListener("ended", () => {
+        playButton.dataset.playing = "0";
+        playButton.innerHTML = ICONS.play;
+      });
+    }).catch(() => toast("cannot play this file", "error"));
+  });
+
+  async function uploadDatasetFiles(modelId, files) {
+    const audio = files.filter((file) => /\.(wav|mp3|flac)$/i.test(file.name));
+    if (!audio.length) { toast("No WAV/MP3/FLAC files in the selection.", "warning"); return; }
+    for (const file of audio) {
+      const duration = await fileDuration(file);
+      try {
+        await uploadFile(file, { kind: "dataset", model_id: modelId, duration }, null);
+        toast('Uploaded "' + file.name + '".', "success");
+      } catch (error) {
+        toast(file.name + ": " + error.message, "error");
+      }
+    }
+    loadDatasetPanel(modelId);
+    refreshNav();
+  }
+
+  async function loadAttachPanel(modelId, host) {
+    const panel = host.querySelector("[data-attach-panel]");
+    const result = await api("/api/uploads?kind=convert_input");
+    const library = (result.data?.uploads || []).filter((item) => !item.model_id);
+    panel.innerHTML = library.length
+      ? '<div class="table-wrap"><table class="table"><thead><tr><th>File</th><th>Size</th><th></th></tr></thead><tbody>' +
+        library.map((item) =>
+          "<tr><td class='name-cell'>" + escapeHtml(item.original_name) + "</td>" +
+          "<td class='num'>" + fmtBytes(item.size_bytes) + "</td>" +
+          "<td><button class='btn btn-ghost btn-sm' data-attach-file=\"" + item.id + "\">Attach</button></td></tr>").join("") +
+        "</tbody></table></div>"
+      : '<div class="dim" style="color:var(--text-faint);font-size:12.5px">No unattached files in the library. ' +
+        "Uploads made in the Studio appear here.</div>";
+    panel.querySelectorAll("[data-attach-file]").forEach((button) =>
+      button.addEventListener("click", async () => {
+        const response = await api("/api/models/" + modelId + "/recordings", {
+          method: "POST", json: { upload_ids: [Number(button.dataset.attachFile)] },
+        });
+        if (response.ok) { toast("Attached to dataset.", "success"); loadDatasetPanel(modelId); refreshNav(); }
+        else toast(response.data?.error || "failed", "error");
+      }));
+  }
+
+  /* ================= actions ================= */
+
+  async function startTraining(modelId) {
+    const model = models.find((item) => item.id === Number(modelId));
+    if (!model) return;
+    if (model.dataset_files === 0) {
+      toast("Add recordings to the dataset first.", "warning");
+      expandedModel = model.id;
+      render();
+      return;
+    }
+    const confirmed = await confirmDialog({
+      title: "Start training?",
+      message: '"' + model.name + '" will train for ' + model.epochs +
+        " epochs on the GPU worker (" + model.dataset_files + " files, " +
+        fmtDuration((model.dataset_minutes || 0) * 60) + " of audio).",
+      confirmText: "Queue training",
+    });
+    if (!confirmed) return;
+    const result = await api("/api/models/" + modelId + "/train", { method: "POST" });
+    if (result.status === 201) {
+      toast("Training queued — job #" + result.data.job.id + ".", "success", "Queued");
+      if (result.data.warning) toast(result.data.warning, "warning", "Small dataset");
+    } else {
+      toast(result.data?.error || "failed to queue training", "error");
+    }
+    render();
+  }
+
+  async function deleteModel(modelId) {
+    const model = models.find((item) => item.id === Number(modelId));
+    const confirmed = await confirmDialog({
+      title: "Delete model?",
+      message: '"' + (model?.name || "this model") + "' and its dataset, weights and job history will be deleted permanently.",
+      confirmText: "Delete model",
+      danger: true,
+    });
+    if (!confirmed) return;
+    const result = await api("/api/models/" + modelId, { method: "DELETE" });
+    if (result.ok) { toast("Model deleted.", "success"); refreshNav(); }
+    else toast(result.data?.error || "failed", "error");
+    render();
+  }
+
+  async function cancelJob(jobId) {
+    const confirmed = await confirmDialog({
+      title: "Cancel job?",
+      message: "Job #" + jobId + " will stop. Completed epochs are kept only if weights were saved.",
+      confirmText: "Cancel job", danger: true,
+    });
+    if (!confirmed) return;
+    const result = await api("/api/jobs/" + jobId + "/cancel", { method: "POST" });
+    if (result.ok) toast("Cancel requested.", "success");
+    else toast(result.data?.error || "failed", "error");
+    render();
+  }
+
+  async function renameModel(modelId) {
+    const model = models.find((item) => item.id === Number(modelId));
+    const name = prompt("New model name:", model?.name || "");
+    if (name === null) return;
+    const result = await api("/api/models/" + modelId, { method: "PATCH", json: { name } });
+    if (result.ok) { toast("Model renamed.", "success"); render(); }
+    else toast(result.data?.error || "rename failed", "error");
+  }
+
+  function refreshNav() { window.dispatchEvent(new Event("rvc:refresh-nav")); }
+
+  /* ================= wizard ================= */
+
+  function openWizard() {
+    const backdrop = document.createElement("div");
+    backdrop.className = "modal-backdrop";
+    backdrop.innerHTML =
+      '<div class="modal" style="width:min(680px,100%)">' +
+      '<div class="modal-head"><h2>New Voice Model</h2>' +
+      '<button class="btn btn-ghost btn-icon" data-close>' + ICONS.close + "</button></div>" +
+      '<div class="modal-body">' +
+
+      '<div class="field"><label>Model name</label>' +
+      '<input class="input" id="wz-name" placeholder="e.g. My Voice — clean studio takes" maxlength="64"></div>' +
+      '<div class="field"><label>Description <span style="font-weight:400;color:var(--text-faint)">(optional)</span></label>' +
+      '<input class="input" id="wz-desc" placeholder="What this voice model is for" maxlength="200"></div>' +
+
+      '<label class="checkbox-row" style="margin-bottom:18px">' +
+      '<input type="checkbox" id="wz-consent">' +
+      "<span>I confirm that I own the rights to these recordings, or have explicit written " +
+      "permission from the voice owner to create a voice model of them. I will not use this " +
+      "model to impersonate anyone or deceive listeners.</span></label>" +
+
+      '<div class="dropzone" id="wz-drop">' + ICONS.uploads +
+      '<div class="dz-title">Drop your voice recordings or <span>browse</span></div>' +
+      '<div class="dz-hint">WAV · MP3 · FLAC — aim for 10+ minutes of clean, solo speech</div>' +
+      '<input type="file" accept=".wav,.mp3,.flac" multiple></div>' +
+      '<div id="wz-files" style="margin-top:12px"></div>' +
+      '<div id="wz-progress" style="margin-top:8px"></div>' +
+
+      '<hr class="divider">' +
+      '<div class="grid grid-3">' +
+      '<div class="field"><label>Sample rate</label><select class="select" id="wz-sr">' +
+      '<option value="48k" selected>48 kHz</option><option value="40k">40 kHz</option></select></div>' +
+      '<div class="field"><label>Epochs <span class="hint" style="display:inline">5–2000</span></label>' +
+      '<input class="input" id="wz-epochs" type="number" value="200" min="5" max="2000"></div>' +
+      '<div class="field"><label>Batch size</label><select class="select" id="wz-batch">' +
+      [4, 6, 8, 12, 16, 24, 32].map((v) => '<option value="' + v + '"' + (v === 8 ? " selected" : "") + ">" + v + "</option>").join("") +
+      "</select></div></div>" +
+      '<div class="grid grid-3">' +
+      '<div class="field"><label>F0 method</label><select class="select" id="wz-f0">' +
+      '<option value="rmvpe" selected>RMVPE (best)</option><option value="pm">PM (fast)</option></select></div>' +
+      '<div class="field"><label>Save weights every N epochs</label>' +
+      '<input class="input" id="wz-save" type="number" value="50" min="5" max="500"></div>' +
+      '<div class="field"><label>&nbsp;</label><div class="hint" style="padding:10px 0">Recommended defaults for a single-speaker voice.</div></div>' +
+      "</div></div>" +
+
+      '<div class="modal-foot">' +
+      '<button class="btn btn-ghost" data-close>Cancel</button>' +
+      '<button class="btn btn-primary" id="wz-submit">' + ICONS.training + " Create & Queue Training</button>" +
+      "</div></div>";
+
+    document.body.appendChild(backdrop);
+    const pending = [];
+    const dropzone = backdrop.querySelector("#wz-drop");
+    const input = dropzone.querySelector("input");
+
+    const close = () => backdrop.remove();
+    backdrop.addEventListener("click", (event) => {
+      if (event.target.closest("[data-close]") || event.target === backdrop) close();
+    });
+
+    dropzone.addEventListener("click", () => input.click());
+    ["dragover"].forEach((name) => dropzone.addEventListener(name, (event) => {
+      event.preventDefault(); dropzone.classList.add("dragover");
+    }));
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (event) => {
+      event.preventDefault();
+      dropzone.classList.remove("dragover");
+      addFiles([...event.dataTransfer.files]);
+    });
+    input.addEventListener("change", () => addFiles([...input.files]));
+
+    function addFiles(files) {
+      files.filter((file) => /\.(wav|mp3|flac)$/i.test(file.name)).forEach((file) => {
+        if (pending.some((item) => item.file.name === file.name && item.file.size === file.size)) return;
+        pending.push({ file, status: "ready", progress: 0 });
+      });
+      renderFileList();
+    }
+
+    function renderFileList() {
+      const host = backdrop.querySelector("#wz-files");
+      host.innerHTML = pending.map((item, index) => {
+        const state = item.status === "uploading"
+          ? '<div class="progress" style="width:90px"><div class="progress-bar active" style="width:' + item.progress + '%"></div></div>'
+          : item.status === "done"
+            ? '<span class="chip chip-succeeded">uploaded</span>'
+            : item.status === "error"
+              ? '<span class="chip chip-failed">failed</span>'
+              : "";
+        return (
+          '<div class="list-row">' + '<div class="lr-icon">' + ICONS.wave + "</div>" +
+          '<div class="lr-main"><b>' + escapeHtml(item.file.name) + "</b>" +
+          "<span>" + fmtBytes(item.file.size) + "</span></div>" + state +
+          '<button class="btn btn-ghost btn-sm btn-icon" data-rm="' + index + '">' + ICONS.close + "</button></div>"
+        );
+      }).join("");
+      host.querySelectorAll("[data-rm]").forEach((button) =>
+        button.addEventListener("click", () => {
+          if (pending[Number(button.dataset.rm)].status === "uploading") return;
+          pending.splice(Number(button.dataset.rm), 1);
+          renderFileList();
+        }));
+    }
+
+    async function submit() {
+      const name = backdrop.querySelector("#wz-name").value.trim();
+      if (!name) { toast("Give the model a name.", "warning"); return; }
+      if (!backdrop.querySelector("#wz-consent").checked) {
+        toast("You must confirm the voice ownership/permission statement.", "warning", "Consent required");
+        return;
+      }
+      const createResult = await api("/api/models", {
+        method: "POST",
+        json: {
+          name,
+          description: backdrop.querySelector("#wz-desc").value.trim(),
+          consent_confirmed: true,
+          sample_rate: backdrop.querySelector("#wz-sr").value,
+          epochs: Number(backdrop.querySelector("#wz-epochs").value) || 200,
+          batch_size: Number(backdrop.querySelector("#wz-batch").value) || 8,
+          f0_method: backdrop.querySelector("#wz-f0").value,
+          save_every_epochs: Number(backdrop.querySelector("#wz-save").value) || 50,
+        },
+      });
+      if (createResult.status !== 201) {
+        toast(createResult.data?.error || "could not create model", "error");
+        return;
+      }
+      const model = createResult.data.model;
+
+      // Upload files sequentially with real progress.
+      const progressHost = backdrop.querySelector("#wz-progress");
+      for (const item of pending) {
+        if (item.status !== "ready") continue;
+        item.status = "uploading";
+        renderFileList();
+        const duration = await fileDuration(item.file);
+        try {
+          await uploadFile(item.file, { kind: "dataset", model_id: model.id, duration }, (percent) => {
+            item.progress = percent;
+            progressHost.innerHTML =
+              '<div class="progress-row"><div class="progress"><div class="progress-bar active" style="width:' +
+              percent + '%"></div></div><span class="progress-num">' + percent + "%</span></div>";
+          });
+          item.status = "done";
+        } catch (error) {
+          item.status = "error";
+          toast(item.file.name + ": " + error.message, "error");
+        }
+        renderFileList();
+      }
+      progressHost.innerHTML = "";
+
+      if (pending.length && pending.every((item) => item.status === "error")) {
+        toast("All uploads failed — model kept as draft, add files later.", "warning");
+        close(); render(); return;
+      }
+
+      const trainResult = await api("/api/models/" + model.id + "/train", { method: "POST" });
+      if (trainResult.status === 201) {
+        toast("Model created and training queued (job #" + trainResult.data.job.id + ").", "success", "Training queued");
+        if (trainResult.data.warning) toast(trainResult.data.warning, "warning", "Small dataset");
+      } else {
+        toast(trainResult.data?.error || "model created, but training not queued", "warning");
+      }
+      close();
+      render();
+      refreshNav();
+    }
+
+    backdrop.querySelector("#wz-submit").addEventListener("click", submit);
+  }
+
+  /* ================= polling ================= */
+
+  function scheduleRefresh() {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => window.RVC.maybe("models", render), 4000);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) clearTimeout(refreshTimer);
+    else window.RVC.maybe("models", render);
+  });
+  document.addEventListener("rvc:refresh-nav", async () => {
+    const result = await api("/api/stats");
+    const modelCount = document.getElementById("nav-model-count");
+    if (result.ok && modelCount) modelCount.textContent = result.data.models.total;
+  });
+
+  window.RVC.onLeave("models", function () {
+    if (sharedPreview && !sharedPreview.paused) sharedPreview.pause();
+  });
+  window.RVC.registerPage("models", render);
+})();
+</script>
+<script>
+/* ===== conversion studio controller (was js/studio.js) ===== */
+/* RVC Studio — conversion studio: input, parameters, live progress, preview. */
+
+(function () {
+  const { api, uploadFile, fileDuration, escapeHtml, fmtBytes, fmtDuration, fmtAgo,
+          statusChip, toast, ICONS, Player } = window.RVC;
+  const root = () => document.getElementById("content");
+
+  let state = {
+    input: null,        // {id, name, url, size, duration, format}
+    models: [],
+    job: null,
+    players: { original: null, output: null },
+    submitting: false,
+    pollTimer: null,
+  };
+
+  /* ================= boot ================= */
+
+  async function init() {
+    const [modelsResult, separationResult] = await Promise.all([
+      api("/api/models"),
+      api("/api/separation-models"),
+    ]);
+    state.models = modelsResult.ok ? modelsResult.data.models : [];
+    const separationModels = separationResult.ok ? separationResult.data.models : {};
+    const preselected = window.RVC.param("model");
+
+    root().innerHTML =
+      (!state.models.some((model) => model.status === "ready")
+        ? '<div class="banner warning">' + ICONS.alert +
+          "<div>No trained voice model yet — conversions need a <b>ready</b> model. " +
+          '<a href="#/models">Create and train one first →</a></div></div>'
+        : "") +
+      '<div class="grid grid-side">' +
+      '<div class="grid" style="gap:18px">' +
+        '<div class="card" id="input-card">' +
+          '<div class="card-title">' + ICONS.uploads + "<span>1 · Input audio</span></div>" +
+          '<div class="dropzone" id="studio-drop">' + ICONS.uploads +
+          '<div class="dz-title">Drop a recording or song here, or <span>browse</span></div>' +
+          '<div class="dz-hint">WAV · MP3 · FLAC · up to 250 MB</div>' +
+          '<input type="file" accept=".wav,.mp3,.flac"></div>' +
+          '<div style="margin-top:10px"><button class="btn btn-ghost btn-sm" id="pick-library">' +
+          ICONS.uploads + " Pick from audio library</button></div>" +
+          '<div id="library-panel" style="margin-top:10px"></div>' +
+          '<div id="original-player"></div>' +
+        "</div>" +
+        '<div class="card" id="progress-card" style="display:none"></div>' +
+        '<div class="card" id="output-card" style="display:none"></div>' +
+      "</div>" +
+      '<div class="card" style="align-self:start;position:sticky;top:86px">' +
+        '<div class="card-title">' + ICONS.studio + "<span>2 · Voice & parameters</span></div>" +
+        '<div class="field"><label>Voice model</label><select class="select" id="p-model">' +
+        (state.models.filter((model) => model.status === "ready").map((model) =>
+          '<option value="' + model.id + '"' +
+          (String(model.id) === preselected ? " selected" : "") + ">" +
+          escapeHtml(model.name) + "</option>").join("") ||
+          '<option value="">— no ready models —</option>') +
+        "</select></div>" +
+
+        '<div class="field"><label>Pitch shift <span class="hint" style="display:inline">(semitones)</span></label>' +
+        '<div class="range-row"><input class="range" type="range" id="p-pitch" min="-24" max="24" step="1" value="0">' +
+        '<span class="range-val" id="p-pitch-val">0</span></div>' +
+        '<div class="hint">±12 ≈ one octave. Use to match voice ranges (e.g. male→female ≈ +12).</div></div>' +
+
+        '<div class="grid grid-2" style="gap:12px">' +
+        '<div class="field"><label>F0 method</label><select class="select" id="p-f0">' +
+        '<option value="rmvpe" selected>RMVPE</option><option value="pm">PM</option></select></div>' +
+        '<div class="field"><label>Output format</label><select class="select" id="p-format">' +
+        '<option value="wav" selected>WAV</option><option value="flac">FLAC</option><option value="mp3">MP3</option></select></div>' +
+        "</div>" +
+
+        '<div class="field"><label>Feature match (index rate)</label>' +
+        '<div class="range-row"><input class="range" type="range" id="p-index" min="0" max="1" step="0.05" value="0.75">' +
+        '<span class="range-val" id="p-index-val">0.75</span></div>' +
+        '<div class="hint">Higher = closer timbre to the training voice, more artifacts possible.</div></div>' +
+
+        '<div class="field"><label>Voiceless protection</label>' +
+        '<div class="range-row"><input class="range" type="range" id="p-protect" min="0" max="0.5" step="0.01" value="0.33">' +
+        '<span class="range-val" id="p-protect-val">0.33</span></div>' +
+        '<div class="hint">Protects breaths and consonants. 0.33 is a safe default.</div></div>' +
+
+        '<label class="switch-row" style="margin:6px 0 14px"><input type="checkbox" id="p-music">' +
+        '<span class="switch"></span><span class="sw-text"><b>Music mode</b>' +
+        "<span>Separate vocals, convert them, keep the original instrumental — licensed PyMSS separation.</span></span></label>" +
+        '<div id="sep-model-row" style="display:none;margin-bottom:14px">' +
+        '<div class="field" style="margin:0"><label>Separation model</label><select class="select" id="p-sep">' +
+        Object.entries(separationModels).map(([value, label], index) =>
+          '<option value="' + value + '"' + (index === 0 ? " selected" : "") + ">" + label + "</option>").join("") +
+        "</select></div></div>" +
+
+        '<label class="checkbox-row" style="margin-bottom:16px"><input type="checkbox" id="p-consent">' +
+        "<span>I own this audio or have permission to process it with a cloned voice.</span></label>" +
+
+        '<button class="btn btn-primary btn-lg" id="convert-btn" style="width:100%" disabled>' +
+        ICONS.studio + " Convert</button>" +
+        '<div class="hint" style="text-align:center;margin-top:10px" id="convert-hint">Add input audio to begin</div>' +
+      "</div></div>";
+
+    bindInputEvents();
+    bindParameterEvents();
+    checkActiveJob();
+  }
+
+  /* ================= input handling ================= */
+
+  function bindInputEvents() {
+    const dropzone = document.getElementById("studio-drop");
+    const input = dropzone.querySelector("input");
+    dropzone.addEventListener("click", () => input.click());
+    dropzone.addEventListener("dragover", (event) => { event.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (event) => {
+      event.preventDefault();
+      dropzone.classList.remove("dragover");
+      handleFiles([...event.dataTransfer.files]);
+    });
+    input.addEventListener("change", () => handleFiles([...input.files]));
+    document.getElementById("pick-library").addEventListener("click", toggleLibrary);
+  }
+
+  async function handleFiles(files) {
+    const file = files.find((item) => /\.(wav|mp3|flac)$/i.test(item.name));
+    if (!file) { toast("Only WAV, MP3 and FLAC files are supported.", "warning"); return; }
+    dropzoneUploading(true);
+    try {
+      const duration = await fileDuration(file);
+      const result = await uploadFile(file, { kind: "convert_input", duration }, (percent) => {
+        document.getElementById("convert-hint").textContent = "Uploading… " + percent + "%";
+      });
+      setInput({
+        id: result.upload.id,
+        name: result.upload.original_name,
+        url: result.upload.url,
+        size: result.upload.size_bytes,
+        duration: result.upload.duration_seconds,
+      });
+      toast('Uploaded "' + file.name + '".', "success");
+    } catch (error) {
+      toast(error.message, "error");
+    } finally {
+      dropzoneUploading(false);
+      document.getElementById("convert-hint").textContent = state.input ? "Ready to convert" : "Add input audio to begin";
+    }
+  }
+
+  function dropzoneUploading(on) {
+    document.getElementById("studio-drop")?.classList.toggle("uploading", on);
+  }
+
+  function setInput(upload) {
+    state.input = upload;
+    document.getElementById("studio-drop").style.display = "none";
+    const host = document.getElementById("original-player");
+    if (state.players.original) state.players.original.destroy();
+    state.players.original = new Player(host, {
+      url: upload.url, name: upload.name, badge: "original", duration: upload.duration,
+    });
+    updateConvertReadiness();
+  }
+
+  async function toggleLibrary() {
+    const panel = document.getElementById("library-panel");
+    if (panel.innerHTML) { panel.innerHTML = ""; return; }
+    const result = await api("/api/uploads");
+    const uploads = (result.data?.uploads || []).filter((item) => item.kind === "convert_input");
+    if (!uploads.length) {
+      panel.innerHTML = '<div class="dim" style="color:var(--text-faint);font-size:12.5px;padding:8px 0">' +
+        "Library is empty — drop a file above first.</div>";
+      return;
+    }
+    panel.innerHTML = '<div class="table-wrap"><table class="table" style="min-width:420px"><thead><tr>' +
+      "<th>File</th><th>Size</th><th>Added</th><th></th></tr></thead><tbody>" +
+      uploads.map((item) =>
+        "<tr><td class='name-cell'>" + escapeHtml(item.original_name) + "</td>" +
+        "<td class='num'>" + fmtBytes(item.size_bytes) + "</td>" +
+        "<td class='dim'>" + fmtAgo(item.created_at) + "</td>" +
+        "<td><button class='btn btn-ghost btn-sm' data-use=\"" + item.id + "\">Use</button></td></tr>").join("") +
+      "</tbody></table></div>";
+    panel.querySelectorAll("[data-use]").forEach((button) =>
+      button.addEventListener("click", () => {
+        const item = uploads.find((entry) => entry.id === Number(button.dataset.use));
+        setInput(item);
+        panel.innerHTML = "";
+      }));
+  }
+
+  /* ================= parameters ================= */
+
+  function bindParameterEvents() {
+    const pairs = [
+      ["p-pitch", "p-pitch-val"],
+      ["p-index", "p-index-val"],
+      ["p-protect", "p-protect-val"],
+    ];
+    pairs.forEach(([inputId, valueId]) => {
+      const input = document.getElementById(inputId);
+      input.addEventListener("input", () => {
+        document.getElementById(valueId).textContent = input.value;
+      });
+    });
+    document.getElementById("p-music").addEventListener("change", (event) => {
+      document.getElementById("sep-model-row").style.display = event.target.checked ? "block" : "none";
+    });
+    document.getElementById("convert-btn").addEventListener("click", submitConversion);
+  }
+
+  function updateConvertReadiness() {
+    const button = document.getElementById("convert-btn");
+    const hasModel = state.models.some((model) => model.status === "ready");
+    button.disabled = !(state.input && hasModel && !state.job);
+    document.getElementById("convert-hint").textContent =
+      state.job ? "A job is already running"
+      : !state.input ? "Add input audio to begin"
+      : !hasModel ? "No ready voice model"
+      : "Ready to convert";
+  }
+
+  async function submitConversion() {
+    if (state.submitting) return;
+    state.submitting = true;
+    const result = await api("/api/convert", {
+      method: "POST",
+      json: {
+        model_id: Number(document.getElementById("p-model").value),
+        upload_id: state.input.id,
+        consent_confirmed: document.getElementById("p-consent").checked,
+        pitch: Number(document.getElementById("p-pitch").value),
+        f0_method: document.getElementById("p-f0").value,
+        index_rate: Number(document.getElementById("p-index").value),
+        protect: Number(document.getElementById("p-protect").value),
+        music_mode: document.getElementById("p-music").checked,
+        separation_model: document.getElementById("p-sep").value,
+        output_format: document.getElementById("p-format").value,
+      },
+    });
+    state.submitting = false;
+    if (result.status === 400 && result.data?.error?.includes("confirm")) {
+      toast("Please tick the ownership/permission checkbox first.", "warning", "Consent required");
+      return;
+    }
+    if (result.status !== 201) {
+      toast(result.data?.error || "could not start conversion", "error");
+      return;
+    }
+    state.job = result.data.job;
+    renderProgressCard(state.job);
+    updateConvertReadiness();
+    pollJob();
+  }
+
+  /* ================= job progress & output ================= */
+
+  function renderProgressCard(job) {
+    const card = document.getElementById("progress-card");
+    card.style.display = "block";
+    card.innerHTML =
+      '<div class="card-title">' + ICONS.training + "<span>3 · Processing</span>" +
+      '<span class="spacer"></span>' + statusChip(job.status) + "</div>" +
+      '<div class="progress-row"><div class="progress"><div class="progress-bar ' +
+      (job.status === "running" ? "active" : "") + '" style="width:' + (job.progress || 0) + '%"></div></div>' +
+      '<span class="progress-num">' + Math.round(job.progress || 0) + "%</span></div>" +
+      '<div class="stage-label">job #' + job.id + " · stage <b>" + escapeHtml(job.stage || "queued") + "</b>" +
+      (job.detail ? "<span>· " + escapeHtml(job.detail) + "</span>" : "") + "</div>" +
+      (job.status === "queued"
+        ? '<div class="banner info" style="margin-top:12px">' + ICONS.gpu +
+          "<div>Waiting for a GPU worker to pick up this job. Progress starts as soon as it connects.</div></div>"
+        : "") +
+      (job.status === "queued" || job.status === "running"
+        ? '<div style="margin-top:12px"><button class="btn btn-danger btn-sm" data-cancel-job="' + job.id + '">Cancel</button></div>'
+        : "") +
+      (job.error ? '<div class="banner error" style="margin-top:12px">' + ICONS.alert +
+        "<div>" + escapeHtml(job.error) + "</div></div>" : "");
+    card.querySelector("[data-cancel-job]")?.addEventListener("click", () => cancelJob(job.id));
+  }
+
+  async function pollJob() {
+    clearTimeout(state.pollTimer);
+    if (!state.job) return;
+    const result = await api("/api/jobs/" + state.job.id);
+    if (!result.ok) return;
+    const job = result.data.job;
+    state.job = job;
+    renderProgressCard(job);
+    if (job.status === "succeeded") {
+      showOutput(job);
+      state.job = null;
+      updateConvertReadiness();
+      toast("Conversion finished — job #" + job.id + ".", "success", "Done");
+      return;
+    }
+    if (job.status === "failed" || job.status === "canceled") {
+      state.job = null;
+      updateConvertReadiness();
+      return;
+    }
+    state.pollTimer = setTimeout(() => window.RVC.maybe("studio", pollJob), 1500);
+  }
+
+  function showOutput(job) {
+    const card = document.getElementById("output-card");
+    card.style.display = "block";
+    card.innerHTML =
+      '<div class="card-title">' + ICONS.check + "<span>4 · Result</span><span class='spacer'></span>" +
+      '<a class="btn btn-primary btn-sm" href="' + job.output_url + '?download=1">' + ICONS.download + " Download</a></div>" +
+      '<div class="kv" style="margin-bottom:14px"><dt>voice</dt><dd>' + escapeHtml(job.model_name) + "</dd>" +
+      "<dt>input</dt><dd>" + escapeHtml(job.input_name || "—") + "</dd>" +
+      (job.output_duration ? "<dt>duration</dt><dd>" + fmtDuration(job.output_duration) + "</dd>" : "") +
+      "<dt>size</dt><dd>" + fmtBytes(job.output_size_bytes) + "</dd>" +
+      "<dt>finished</dt><dd>" + fmtAgo(job.finished_at) + "</dd></div>" +
+      '<div id="output-player"></div>';
+    if (state.players.output) state.players.output.destroy();
+    state.players.output = new Player(document.getElementById("output-player"), {
+      url: job.output_url,
+      name: job.output_name || "converted output",
+      badge: "converted",
+      duration: job.output_duration,
+    });
+  }
+
+  async function cancelJob(jobId) {
+    const confirmed = await window.RVC.confirmDialog({
+      title: "Cancel conversion?",
+      message: "Job #" + jobId + " will stop and no output will be produced.",
+      confirmText: "Cancel job", danger: true,
+    });
+    if (!confirmed) return;
+    const result = await api("/api/jobs/" + jobId + "/cancel", { method: "POST" });
+    if (result.ok) toast("Cancel requested.", "success");
+    else toast(result.data?.error || "failed", "error");
+    pollJob();
+  }
+
+  /* If the user reloads mid-job, pick the newest active convert job. */
+  async function checkActiveJob() {
+    const result = await api("/api/jobs?type=convert&limit=5");
+    if (!result.ok) return;
+    const active = (result.data.jobs || []).find((job) => job.status === "queued" || job.status === "running");
+    if (active) {
+      state.job = active;
+      if (active.upload_id && !state.input) {
+        const uploads = await api("/api/uploads");
+        const input = (uploads.data?.uploads || []).find((item) => item.id === active.upload_id);
+        if (input) setInput(input);
+      }
+      renderProgressCard(active);
+      updateConvertReadiness();
+      pollJob();
+    }
+  }
+
+  window.RVC.onLeave("studio", function () {
+    if (state.pollTimer) clearTimeout(state.pollTimer);
+    if (state.players.original) state.players.original.destroy();
+    if (state.players.output) state.players.output.destroy();
+    state.players = { original: null, output: null };
+  });
+  window.RVC.registerPage("studio", init);
+})();
+</script>
+<script>
+/* ===== audio library controller (was js/uploads.js) ===== */
+/* RVC Studio — audio library: upload, browse, preview, delete. */
+
+(function () {
+  const { api, uploadFile, fileDuration, escapeHtml, fmtBytes, fmtDuration, fmtAgo,
+          toast, confirmDialog, ICONS } = window.RVC;
+  const root = () => document.getElementById("content");
+  let filter = "all";
+  let previewAudio = null;
+
+  async function render() {
+    const result = await api("/api/uploads" + (filter === "all" ? "" : "?kind=" + filter));
+    if (!result.ok) {
+      root().innerHTML = '<div class="banner error">' + ICONS.alert + "<div>" +
+        escapeHtml(result.data?.error || "cannot load uploads") + "</div></div>";
+      return;
+    }
+    const uploads = result.data.uploads;
+    root().innerHTML =
+      '<div class="dropzone" id="lib-drop">' + ICONS.uploads +
+      '<div class="dz-title">Drop audio files here or <span>browse</span></div>' +
+      '<div class="dz-hint">WAV · MP3 · FLAC · files land in the library and can be attached to models later</div>' +
+      '<input type="file" accept=".wav,.mp3,.flac" multiple></div>' +
+      '<div id="upload-progress" style="margin-top:10px"></div>' +
+      '<div style="display:flex;gap:8px;align-items:center;margin:18px 0 14px;flex-wrap:wrap">' +
+      '<div style="color:var(--text-dim);font-size:13px">' + uploads.length + " files · " +
+      fmtBytes(uploads.reduce((sum, item) => sum + (item.size_bytes || 0), 0)) + "</div>" +
+      '<div style="margin-left:auto;display:flex;gap:8px">' +
+      tabButton("all", "All") + tabButton("dataset", "Training data") + tabButton("convert_input", "Studio inputs") +
+      "</div></div>" +
+      (uploads.length
+        ? '<div class="card" style="padding:0;overflow:hidden"><div class="table-wrap" style="border:none">' +
+          '<table class="table"><thead><tr><th></th><th>File</th><th>Kind</th><th>Linked model</th>' +
+          "<th>Size</th><th>Duration</th><th>Added</th><th></th></tr></thead><tbody>" +
+          uploads.map(renderRow).join("") + "</tbody></table></div></div>"
+        : '<div class="card">' + emptyBlock(filter) + "</div>");
+
+    bindEvents(uploads);
+  }
+
+  function tabButton(kind, label) {
+    return '<button class="btn btn-sm ' + (filter === kind ? "btn-primary" : "btn-ghost") +
+      '" data-filter="' + kind + '">' + label + "</button>";
+  }
+
+  function renderRow(item) {
+    return (
+      "<tr><td style='width:44px'><button class='mini-play' data-play=\"" + item.id + "\">" + ICONS.play + "</button></td>" +
+      "<td class='name-cell'>" + escapeHtml(item.original_name) + "</td>" +
+      "<td><span class='chip " + (item.kind === "dataset" ? "chip-train" : "chip-convert") + "'>" +
+      (item.kind === "dataset" ? "training" : "input") + "</span></td>" +
+      "<td class='dim'>" + (item.model_name ? escapeHtml(item.model_name) : "—") + "</td>" +
+      "<td class='num'>" + fmtBytes(item.size_bytes) + "</td>" +
+      "<td class='num'>" + (item.duration_seconds ? fmtDuration(item.duration_seconds) : "—") + "</td>" +
+      "<td class='dim'>" + fmtAgo(item.created_at) + "</td>" +
+      "<td><div class='row-actions'>" +
+      '<a class="btn btn-ghost btn-sm" href="' + item.url + '?download=1">' + ICONS.download + "</a> " +
+      '<button class="btn btn-danger btn-sm btn-icon" data-del="' + item.id + '">' + ICONS.trash + "</button>" +
+      "</div></td></tr>"
+    );
+  }
+
+  function emptyBlock(kind) {
+    const hint = kind === "dataset"
+      ? "Files attached to a model's training dataset appear here."
+      : kind === "convert_input"
+        ? "Files uploaded in the Conversion Studio appear here."
+        : "Drop files above to build your library.";
+    return '<div class="empty">' + ICONS.wave +
+      '<div class="e-title">Nothing here yet</div><div class="e-hint">' + hint + "</div></div>";
+  }
+
+  function bindEvents(uploads) {
+    const dropzone = document.getElementById("lib-drop");
+    const input = dropzone.querySelector("input");
+    dropzone.addEventListener("click", () => input.click());
+    dropzone.addEventListener("dragover", (event) => { event.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (event) => {
+      event.preventDefault();
+      dropzone.classList.remove("dragover");
+      uploadFiles([...event.dataTransfer.files]);
+    });
+    input.addEventListener("change", () => uploadFiles([...input.files]));
+
+    root().querySelectorAll("[data-filter]").forEach((button) =>
+      button.addEventListener("click", () => { filter = button.dataset.filter; render(); }));
+
+    root().querySelectorAll("[data-play]").forEach((button) =>
+      button.addEventListener("click", () => togglePlay(button, uploads)));
+    root().querySelectorAll("[data-del]").forEach((button) =>
+      button.addEventListener("click", () => deleteUpload(button.dataset.del)));
+  }
+
+  async function uploadFiles(files) {
+    const audio = files.filter((file) => /\.(wav|mp3|flac)$/i.test(file.name));
+    if (!audio.length) { toast("No WAV/MP3/FLAC files selected.", "warning"); return; }
+    const progressHost = document.getElementById("upload-progress");
+    let done = 0;
+    for (const file of audio) {
+      const duration = await fileDuration(file);
+      try {
+        await uploadFile(file, { kind: "convert_input", duration }, (percent) => {
+          progressHost.innerHTML =
+            '<div class="progress-row"><div style="min-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-dim);font-size:12px">' +
+            escapeHtml(file.name) + '</div><div class="progress" style="flex:1"><div class="progress-bar active" style="width:' +
+            percent + '%"></div></div><span class="progress-num">' + percent + "%</span></div>";
+        });
+        done += 1;
+      } catch (error) {
+        toast(file.name + ": " + error.message, "error");
+      }
+    }
+    progressHost.innerHTML = "";
+    if (done) toast("Uploaded " + done + (done === 1 ? " file." : " files."), "success");
+    render();
+  }
+
+  function togglePlay(button, uploads) {
+    if (previewAudio && !previewAudio.paused) previewAudio.pause();
+    if (button.dataset.playing === "1") {
+      button.dataset.playing = "0";
+      button.innerHTML = ICONS.play;
+      return;
+    }
+    root().querySelectorAll("[data-playing='1']").forEach((other) => {
+      other.dataset.playing = "0";
+      other.innerHTML = ICONS.play;
+    });
+    const item = uploads.find((entry) => entry.id === Number(button.dataset.play));
+    previewAudio = new Audio(item.url);
+    previewAudio.play().then(() => {
+      button.dataset.playing = "1";
+      button.innerHTML = ICONS.pause;
+      previewAudio.addEventListener("ended", () => {
+        button.dataset.playing = "0";
+        button.innerHTML = ICONS.play;
+      });
+    }).catch(() => toast("cannot play this file", "error"));
+  }
+
+  async function deleteUpload(id) {
+    const confirmed = await confirmDialog({
+      title: "Delete file?",
+      message: "The audio file will be removed permanently from the library.",
+      confirmText: "Delete", danger: true,
+    });
+    if (!confirmed) return;
+    const result = await api("/api/uploads/" + id, { method: "DELETE" });
+    if (result.ok) toast("File deleted.", "success");
+    else toast(result.data?.error || "failed", "error");
+    render();
+  }
+
+  window.RVC.onLeave("uploads", function () {
+    if (previewAudio) previewAudio.pause();
+  });
+  window.RVC.registerPage("uploads", render);
+})();
+</script>
+<script>
+/* ===== processing history controller (was js/history.js) ===== */
+/* RVC Studio — processing history: filterable job table with live progress. */
+
+(function () {
+  const { api, escapeHtml, fmtBytes, fmtDuration, fmtAgo, statusChip, toast, ICONS } = window.RVC;
+  const root = () => document.getElementById("content");
+
+  let typeFilter = "";
+  let statusFilter = "";
+  let expandedJob = null;
+  let refreshTimer = null;
+
+  async function render() {
+    const params = new URLSearchParams();
+    if (typeFilter) params.set("type", typeFilter);
+    if (statusFilter) params.set("status", statusFilter);
+    const result = await api("/api/jobs?" + params.toString());
+    if (!result.ok) {
+      root().innerHTML = '<div class="banner error">' + ICONS.alert + "<div>" +
+        escapeHtml(result.data?.error || "cannot load history") + "</div></div>";
+      return;
+    }
+    const jobs = result.data.jobs;
+    const total = result.data.total;
+    root().innerHTML =
+      '<div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap">' +
+      '<div style="color:var(--text-dim);font-size:13px">' + total + (total === 1 ? " job" : " jobs") + "</div>" +
+      '<div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">' +
+      filterButton("type", "", "All") +
+      filterButton("type", "train", "Training") +
+      filterButton("type", "convert", "Conversions") +
+      '<span style="width:8px"></span>' +
+      filterButton("status", "", "Any status") +
+      filterButton("status", "queued", "Queued") +
+      filterButton("status", "running", "Running") +
+      filterButton("status", "succeeded", "Succeeded") +
+      filterButton("status", "failed", "Failed") +
+      "</div></div>" +
+      (jobs.length
+        ? '<div class="card" style="padding:0;overflow:hidden"><div class="table-wrap" style="border:none">' +
+          '<table class="table"><thead><tr><th>Job</th><th>Type</th><th>Model</th><th>Input</th>' +
+          "<th>Status</th><th>Progress</th><th>Timing</th><th></th></tr></thead><tbody>" +
+          jobs.map(renderRow).join("") +
+          (jobs.map((job) => renderDetail(job)).filter(Boolean).join("")) +
+          "</tbody></table></div></div>"
+        : '<div class="card">' + emptyBlock() + "</div>");
+
+    bindEvents(jobs);
+    scheduleRefresh(jobs);
+  }
+
+  function filterButton(kind, value, label) {
+    const active = kind === "type" ? typeFilter === value : statusFilter === value;
+    return '<button class="btn btn-sm ' + (active ? "btn-primary" : "btn-ghost") +
+      '" data-fkind="' + kind + '" data-fval="' + value + '">' + label + "</button>";
+  }
+
+  function renderRow(job) {
+    const progressCell = job.status === "succeeded"
+      ? '<span class="chip chip-succeeded">done</span>'
+      : job.status === "queued"
+        ? '<span class="chip chip-queued">waiting</span>'
+        : '<div class="progress-row" style="min-width:130px"><div class="progress"><div class="progress-bar ' +
+          (job.status === "running" ? "active" : "") + '" style="width:' + (job.progress || 0) + '%"></div></div>' +
+          '<span class="progress-num">' + Math.round(job.progress || 0) + "%</span></div>";
+    const timing = [
+      "queued " + fmtAgo(job.created_at),
+      job.started_at ? "started " + fmtAgo(job.started_at) : null,
+      job.finished_at ? "finished " + fmtAgo(job.finished_at) : null,
+    ].filter(Boolean).join("<br>");
+    const actions = [];
+    if (job.status === "succeeded" && job.output_url) {
+      actions.push('<a class="btn btn-ghost btn-sm" href="' + job.output_url + '?download=1">' + ICONS.download + " Output</a>");
+    }
+    if (job.status === "queued" || job.status === "running") {
+      actions.push('<button class="btn btn-danger btn-sm" data-cancel="' + job.id + '">Cancel</button>');
+    }
+    actions.push('<button class="btn btn-ghost btn-sm" data-expand="' + job.id + '">Details</button>');
+    return (
+      '<tr data-job-row="' + job.id + '"><td class="num">#' + job.id + "</td>" +
+      '<td><span class="chip chip-' + job.type + '">' + job.type + "</span></td>" +
+      "<td class='name-cell'>" + escapeHtml(job.model_name || "—") + "</td>" +
+      "<td class='name-cell'>" + escapeHtml(job.input_name || (job.type === "train" ? "dataset" : "—")) + "</td>" +
+      "<td>" + statusChip(job.status) + "</td>" +
+      "<td>" + progressCell + "</td>" +
+      '<td class="dim" style="font-size:11.5px">' + timing + "</td>" +
+      '<td><div class="row-actions">' + actions.join(" ") + "</div></td></tr>"
+    );
+  }
+
+  function renderDetail(job) {
+    if (expandedJob !== job.id) return "";
+    const params = Object.entries(job.params || {})
+      .filter(([key]) => key !== "dataset_seconds" && key !== "dataset_files")
+      .map(([key, value]) => "<dt>" + escapeHtml(key) + "</dt><dd>" + escapeHtml(String(value)) + "</dd>")
+      .join("");
+    return (
+      '<tr data-job-detail="' + job.id + '"><td colspan="8" style="background:var(--panel)">' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">' +
+      '<dl class="kv"><dt>worker</dt><dd>' + escapeHtml(job.worker_id || "—") + "</dd>" +
+      "<dt>stage</dt><dd>" + escapeHtml(job.stage || "—") + "</dd>" +
+      "<dt>created</dt><dd>" + escapeHtml(job.created_at || "—") + "</dd>" +
+      "<dt>started</dt><dd>" + escapeHtml(job.started_at || "—") + "</dd>" +
+      "<dt>finished</dt><dd>" + escapeHtml(job.finished_at || "—") + "</dd></dl>" +
+      (params ? '<dl class="kv">' + params + "</dl>" : "") +
+      (job.error ? '<div class="banner error" style="margin:0;align-self:start">' + ICONS.alert +
+        "<div>" + escapeHtml(job.error) + "</div></div>" : "") +
+      (job.output_name
+        ? '<dl class="kv"><dt>output</dt><dd>' + escapeHtml(job.output_name) + "</dd>" +
+          (job.output_duration ? "<dt>length</dt><dd>" + fmtDuration(job.output_duration) + "</dd>" : "") +
+          "<dt>size</dt><dd>" + fmtBytes(job.output_size_bytes) + "</dd></dl>"
+        : "") +
+      (job.detail ? '<div class="log-panel">' + escapeHtml(job.detail) + "</div>" : "") +
+      "</div></td></tr>"
+    );
+  }
+
+  function emptyBlock() {
+    return '<div class="empty">' + ICONS.history +
+      '<div class="e-title">No jobs match</div>' +
+      '<div class="e-hint">Training and conversion jobs will appear here with full status history.</div></div>';
+  }
+
+  function bindEvents(jobs) {
+    root().querySelectorAll("[data-fkind]").forEach((button) =>
+      button.addEventListener("click", () => {
+        if (button.dataset.fkind === "type") typeFilter = button.dataset.fval;
+        else statusFilter = button.dataset.fval;
+        render();
+      }));
+    root().querySelectorAll("[data-cancel]").forEach((button) =>
+      button.addEventListener("click", async () => {
+        const confirmed = await window.RVC.confirmDialog({
+          title: "Cancel job?",
+          message: "Job #" + button.dataset.cancel + " will stop.",
+          confirmText: "Cancel job", danger: true,
+        });
+        if (!confirmed) return;
+        const result = await api("/api/jobs/" + button.dataset.cancel + "/cancel", { method: "POST" });
+        if (result.ok) toast("Cancel requested.", "success");
+        else toast(result.data?.error || "failed", "error");
+        render();
+      }));
+    root().querySelectorAll("[data-expand]").forEach((button) =>
+      button.addEventListener("click", () => {
+        expandedJob = expandedJob === Number(button.dataset.expand) ? null : Number(button.dataset.expand);
+        render();
+      }));
+  }
+
+  function scheduleRefresh(jobs) {
+    clearTimeout(refreshTimer);
+    const hasActive = jobs.some((job) => job.status === "queued" || job.status === "running");
+    if (hasActive) refreshTimer = setTimeout(() => window.RVC.maybe("history", render), 2500);
+    else refreshTimer = setTimeout(() => window.RVC.maybe("history", render), 20000);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) window.RVC.maybe("history", render);
+  });
+
+  window.RVC.registerPage("history", render);
+})();
+</script>
+<script>
+/* ===== client-side router + login gate ===== */
+/* RVC Studio — client-side router + login gate.
+   The backend serves this same file for /, /models, /studio, /uploads,
+   /history and /login; deep links pick the first view from the path and
+   in-app navigation uses hash routes (#/models, #/studio?model=12, …). */
+
+(function () {
+  const PATH_TO_PAGE = {
+    "/": "dashboard", "/models": "models", "/studio": "studio",
+    "/uploads": "uploads", "/history": "history",
+  };
+
+  function pageFromLocation() {
+    const hash = location.hash.replace(/^#\/?/, "").split("?")[0];
+    if (hash && hash in window.RVC.PAGE_META) return hash;
+    const path = location.pathname.replace(/\/+$/, "") || "/";
+    return PATH_TO_PAGE[path] || "dashboard";
+  }
+
+  function bootLogin() {
+    const host = document.getElementById("shell");
+    if (host) host.remove(); /* app.js renderShell() no-ops without it */
+    document.getElementById("login-view").hidden = false;
+
+    (async () => {
+      const response = await fetch("/api/auth/status").catch(() => null);
+      const status = response && response.ok ? await response.json() : null;
+      if (status && !status.protected) { window.location.replace("/"); return; }
+
+      const input = document.getElementById("key-input");
+      const button = document.getElementById("login-btn");
+      const errorText = document.getElementById("key-error");
+
+      async function submit() {
+        const key = input.value.trim();
+        if (!key) return;
+        errorText.textContent = "";
+        button.disabled = true;
+        const response = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ key }),
+        });
+        button.disabled = false;
+        if (response.ok) {
+          localStorage.setItem("rvs_site_key", key);
+          window.location.href = "/";
+        } else {
+          errorText.textContent = "Wrong key — try again.";
+          input.select();
+        }
+      }
+      button.addEventListener("click", submit);
+      input.addEventListener("keydown", (event) => { if (event.key === "Enter") submit(); });
+    })();
+  }
+
+  if (location.pathname === "/login") {
+    bootLogin();
+  } else {
+    /* stamp the initial page on #shell before app.js renders the shell */
+    const initial = pageFromLocation();
+    const host = document.getElementById("shell");
+    const meta = window.RVC.PAGE_META[initial];
+    if (host && meta) {
+      host.dataset.page = initial;
+      host.dataset.title = meta.title;
+      host.dataset.subtitle = meta.subtitle;
+      document.title = meta.title + " · RVC Studio";
+    }
+    window.addEventListener("hashchange", () => {
+      window.RVC.requestShow(pageFromLocation());
+    });
+    document.addEventListener("DOMContentLoaded", () => {
+      window.RVC.requestShow(pageFromLocation());
+    });
+  }
+})();
+</script>
+</body>
+</html>
