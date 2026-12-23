@@ -1181,7 +1181,7 @@ table.table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-wid
       this.audio.preload = "auto";
       this.audio.crossOrigin = "use-credentials";
       this.audio.src = this.options.url;
-      this.audio.volume = 0.9;
+           this.audio.volume = 0.9;
 
       this.audio.addEventListener("loadedmetadata", () => {
         if (isFinite(this.audio.duration) && this.audio.duration > 0) {
@@ -1462,7 +1462,7 @@ table.table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-wid
       legend("seg-input", "studio inputs", inputs) +
       "</div>" +
       '<div class="dim" style="margin-top:12px;color:var(--text-faint);font-size:12px">' +
-      fmtBytes(storage.used_bytes) + " of " + fmtBytes(storage.storage.quota_bytes || "") +
+      fmtBytes(storage.used_bytes) + " of " + fmtBytes(storage.quota_bytes) +
       " (" + Math.round(storage.usage_ratio * 100) + "%) used</div></div>"
     );
   }
@@ -1807,7 +1807,7 @@ table.table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-wid
     dropzone.addEventListener("click", () => input.click());
     input.addEventListener("change", () => uploadDatasetFiles(modelId, [...input.files]));
     dropzone.addEventListener("dragover", (event) => { event.preventDefault(); dropzone.classList.add("dragover"); });
-    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover");
     dropzone.addEventListener("drop", (event) => {
       event.preventDefault();
       dropzone.classList.remove("dragover");
@@ -2284,7 +2284,7 @@ table.table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-wid
     const input = dropzone.querySelector("input");
     dropzone.addEventListener("click", () => input.click());
     dropzone.addEventListener("dragover", (event) => { event.preventDefault(); dropzone.classList.add("dragover"); });
-    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover");
     dropzone.addEventListener("drop", (event) => {
       event.preventDefault();
       dropzone.classList.remove("dragover");
@@ -2611,7 +2611,7 @@ table.table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-wid
     const input = dropzone.querySelector("input");
     dropzone.addEventListener("click", () => input.click());
     dropzone.addEventListener("dragover", (event) => { event.preventDefault(); dropzone.classList.add("dragover"); });
-    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover");
     dropzone.addEventListener("drop", (event) => {
       event.preventDefault();
       dropzone.classList.remove("dragover");
