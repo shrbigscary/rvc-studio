@@ -58,7 +58,7 @@ and `/login` are all views of that one file).
 rvc-studio/
 ├── app.py                     # THE backend: control server + GPU worker
 │                              #   (config, SQLite, storage, job engine, all
-│                              #   REST APIs, worker daemon, RVC runner, CLI)
+│                              #    REST APIs, worker daemon, RVC runner, CLI)
 ├── frontend/
 │   └── index.html             # THE web UI: one self-contained file — all
 │                              #   pages, styles, components, controllers
