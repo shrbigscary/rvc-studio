@@ -1,0 +1,5 @@
+# RVC Studio - control backend (runs on PythonAnywhere, no GPU needed)
+# The heavy AI worker lives in ai_service/ with its own requirements.
+
+Flask>=3.0,<4
+requests>=2.31,<3

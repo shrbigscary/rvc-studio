@@ -1,0 +1,11 @@
+{
+  "data_dir": "data",
+  "worker_key": "CHANGE_ME_generate_a_long_random_string",
+  "site_access_key": "",
+  "max_upload_mb": 250,
+  "storage_quota_mb": 2048,
+  "worker_offline_after_sec": 90,
+  "job_stale_after_sec": 900,
+  "token_ttl_sec": 7200,
+  "artifact_max_mb": 512
+}
