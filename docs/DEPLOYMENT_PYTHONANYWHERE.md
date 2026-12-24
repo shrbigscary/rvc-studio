@@ -54,8 +54,10 @@ PythonAnywhere **Web** tab:
 1. **Add a new web app** → *Manual configuration* → your Python version.
 2. Set **source code** to `/home/USERNAME/rvc-studio`.
 3. Set the **virtualenv** to `/home/USERNAME/.virtualenvs/rvc-studio`.
-4. Edit the **WSGI file** — replace its contents with the snippet `setup`
-   printed (functionally identical to `wsgi.py`):
+4. Edit the **WSGI file** — delete **all** of its default contents (the
+   boilerplate ships an active "Hello World" demo app at the bottom) and
+   paste the snippet `setup` printed (functionally identical to
+   `wsgi.py`):
 
 ```python
 import sys
@@ -121,6 +123,7 @@ Environment overrides (useful for testing): `RVS_CONFIG`, `RVS_DATA_DIR`,
 
 | Symptom | Fix |
 | --- | --- |
+| Site shows "Hello World" | the WSGI file still holds PythonAnywhere's default demo app — delete all of its contents, paste the step-4 snippet, then **Reload** the web app |
 | Pages load blank / empty | your clone predates the frontend fixes — `cd ~/rvc-studio && git pull`, reload the web app, then hard-refresh the browser (Ctrl/Cmd+Shift+R) to drop the cached UI |
 | 413 on upload | lower `max_upload_mb` (PythonAnywhere request size limits) |
 | Worker says "worker key rejected" | compare `instance/config.json` on both sides; reload the web app after config changes |
