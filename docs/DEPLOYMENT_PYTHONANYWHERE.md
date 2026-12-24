@@ -121,6 +121,7 @@ Environment overrides (useful for testing): `RVS_CONFIG`, `RVS_DATA_DIR`,
 
 | Symptom | Fix |
 | --- | --- |
+| Pages load blank / empty | your clone predates the frontend fixes — `cd ~/rvc-studio && git pull`, reload the web app, then hard-refresh the browser (Ctrl/Cmd+Shift+R) to drop the cached UI |
 | 413 on upload | lower `max_upload_mb` (PythonAnywhere request size limits) |
 | Worker says "worker key rejected" | compare `instance/config.json` on both sides; reload the web app after config changes |
 | Site key loop on login | the key lives in `localStorage` + a cookie; clear cookies for the domain and log in again |
